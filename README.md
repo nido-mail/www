@@ -10,3 +10,7 @@ npm run dev      # local server
 npm run build    # type check and static build in dist/
 npm run preview  # serve the build
 ```
+
+## License
+
+[MPL-2.0](LICENSE)
