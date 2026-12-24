@@ -29,25 +29,19 @@ const row = 'grid grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-x-[clamp(32px,7vw,
         <p>
           {
             t(
-              'When you add a Gmail account, Google asks you to let Nido read, write, send and organize your mail. Nido uses that permission only for what you see in the app: syncing, searching, sending and acting on your messages.',
-              'Cuando añades una cuenta de Gmail, Google te pide que permitas a Nido leer, escribir, enviar y organizar tu correo. Nido usa ese permiso solo para lo que ves en la app: sincronizar, buscar, enviar y gestionar tus mensajes.',
+              'When you add an account, you allow Nido to read, write, send and organize its mail. Nido uses that permission only for what you see in the app: syncing, searching, sending and acting on your messages.',
+              'Cuando añades una cuenta, permites a Nido leer, escribir, enviar y organizar su correo. Nido usa ese permiso solo para lo que ves en la app: sincronizar, buscar, enviar y gestionar tus mensajes.',
             )
           }
         </p>
         <p>
           {
             t(
-              'Nido never sees your Google password. You type it on Google’s own page, in your browser.',
-              'Nido nunca ve tu contraseña de Google. La escribes en la página de Google, en tu navegador.',
+              'Each provider asks for that permission in its own way. The details are below.',
+              'Cada proveedor pide ese permiso a su manera. Los detalles están más abajo.',
             )
           }
         </p>
-        <p
-          set:html={t(
-            'Nido’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.',
-            'El uso y la transferencia que hace Nido de la información recibida de las API de Google cumplen la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de datos de usuario de los servicios de API de Google</a>, incluidos los requisitos de uso limitado.',
-          )}
-        />
       </div>
     </section>
 
@@ -75,14 +69,8 @@ const row = 'grid grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-x-[clamp(32px,7vw,
         <ul>
           <li
             set:html={t(
-              '<b>Google sign-in,</b> when you add an account and to renew its access.',
-              '<b>Inicio de sesión de Google,</b> al añadir una cuenta y para renovar su acceso.',
-            )}
-          />
-          <li
-            set:html={t(
-              '<b>Gmail,</b> while syncing and when you act on your mail.',
-              '<b>Gmail,</b> al sincronizar y cuando haces algo con tu correo.',
+              '<b>Your email provider,</b> to sign in, while syncing and when you act on your mail.',
+              '<b>Tu proveedor de correo,</b> al iniciar sesión, al sincronizar y cuando haces algo con tu correo.',
             )}
           />
           <li
@@ -110,18 +98,36 @@ const row = 'grid grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-x-[clamp(32px,7vw,
     </section>
 
     <section class={row}>
-      <h2 class={heading}>{t('Deleting your data', 'Borrar tus datos')}</h2>
+      <h2 class={heading}>{t('Each provider', 'Cada proveedor')}</h2>
       <div class="prose">
         <p
           set:html={t(
-            'Sign out of an account in <b>Settings</b>, under <b>Accounts</b>. Nido deletes its access and the downloaded mail from your computer. Nothing changes in Gmail.',
-            'Cierra la sesión de una cuenta en <b>Ajustes</b>, dentro de <b>Cuentas</b>. Nido borra de tu equipo su acceso y el correo descargado. En Gmail no cambia nada.',
+            '<b>Gmail.</b> You type your password on Google’s own page, in your browser, so Nido never sees it. Nido’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.',
+            '<b>Gmail.</b> Escribes tu contraseña en la página de Google, en tu navegador, así que Nido nunca la ve. El uso y la transferencia que hace Nido de la información recibida de las API de Google cumplen la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de datos de usuario de los servicios de API de Google</a>, incluidos los requisitos de uso limitado.',
           )}
         />
         <p
           set:html={t(
-            'You can also withdraw Nido’s permission at any time from <a href="https://myaccount.google.com/connections">your Google account</a>.',
-            'También puedes retirar el permiso de Nido cuando quieras desde <a href="https://myaccount.google.com/connections">tu cuenta de Google</a>.',
+            '<b>Outlook, Microsoft 365 and others.</b> Not available yet. We will add their details here before you can connect them.',
+            '<b>Outlook, Microsoft 365 y otros.</b> Aún no están disponibles. Añadiremos aquí sus detalles antes de que puedas conectarlos.',
+          )}
+        />
+      </div>
+    </section>
+
+    <section class={row}>
+      <h2 class={heading}>{t('Deleting your data', 'Borrar tus datos')}</h2>
+      <div class="prose">
+        <p
+          set:html={t(
+            'Sign out of an account in <b>Settings</b>, under <b>Accounts</b>. Nido deletes its access and the downloaded mail from your computer. Nothing changes in your account with the provider.',
+            'Cierra la sesión de una cuenta en <b>Ajustes</b>, dentro de <b>Cuentas</b>. Nido borra de tu equipo su acceso y el correo descargado. En tu cuenta del proveedor no cambia nada.',
+          )}
+        />
+        <p
+          set:html={t(
+            'You can also withdraw Nido’s permission at any time from your provider’s settings. For Gmail, do it in <a href="https://myaccount.google.com/connections">your Google account</a>.',
+            'También puedes retirar el permiso de Nido cuando quieras desde los ajustes de tu proveedor. Si usas Gmail, hazlo en <a href="https://myaccount.google.com/connections">tu cuenta de Google</a>.',
           )}
         />
       </div>
