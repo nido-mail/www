@@ -2,7 +2,9 @@
 
 Landing page de Nido, un cliente de correo de escritorio. Repo público: `github.com/nido-mail/www`. La app vive en otro repo, `github.com/luiiscarlos/nido`, y en local en `../nido-desktop`.
 
-Estas reglas parten de las de la app. El stack aún no está decidido: cuando lo esté, se añade aquí.
+Estas reglas parten de las de la app.
+
+**Stack:** Astro (web estática) y Tailwind, en Cloudflare Workers con assets estáticos. Las animaciones van en CSS y JavaScript propio, sin GSAP. Inglés en `/en/` (por defecto) y español en `/es/`; los dos textos se escriben juntos con `useT` (`src/i18n.ts`).
 
 ## Cola de tareas
 

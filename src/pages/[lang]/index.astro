@@ -1,0 +1,20 @@
+---
+import { langPaths, useT, type Lang } from '../../i18n';
+import Layout from '../../layouts/Layout.astro';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const title = t('All your email in one calm window', 'Todo tu correo en una ventana, sin ruido');
+const description = t(
+  'A fast desktop email app, built in Rust. Your mail stays encrypted on your own computer, with no servers in between, no tracking and no ads.',
+  'Una app de correo para el escritorio, rápida y hecha en Rust. Tus mensajes se guardan cifrados en tu equipo. No hay servidores de por medio, ni rastreo, ni anuncios.',
+);
+---
+
+<Layout lang={lang} title={`Nido · ${title}`} description={description}>
+  <section class="wrap py-[clamp(36px,6vw,84px)]">
+    <h1>{title}</h1>
+    <p class="mt-6 text-lg">{description}</p>
+  </section>
+</Layout>
