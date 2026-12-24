@@ -11,4 +11,5 @@
 - [x] Página de descarga
 - [x] Guía y notas de versión
 - [x] Página de privacidad
+- [x] CI con lint, tipos, pruebas unitarias y pruebas en Chromium, Firefox y WebKit
 - [x] Licencia MPL-2.0 y README con el estilo del de la app
