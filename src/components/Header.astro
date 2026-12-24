@@ -75,6 +75,10 @@ const links = [
 </script>
 
 <style>
+  /* Without scripts these two do nothing; the footer has every link */
+  :global(html:not([data-js])) :is(.menu, #mode) {
+    display: none;
+  }
   /* The app icon keeps its own colours in both themes */
   .mark {
     --w1: #eeeae0;

@@ -8,6 +8,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = useT(lang);
 const links = [
+  [`/${lang}/download/`, t('Download', 'Descargar')],
   [`/${lang}/guide/`, t('Guide', 'Guía')],
   [`/${lang}/release-notes/`, t('Release notes', 'Notas de versión')],
   [`/${lang}/privacy/`, t('Privacy', 'Privacidad')],
