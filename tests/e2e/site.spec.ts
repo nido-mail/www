@@ -38,9 +38,43 @@ test('no internal link or anchor is broken', async ({ page, request }) => {
   }
 });
 
-test('the root goes to English', async ({ page }) => {
-  await page.goto('/');
-  await page.waitForURL('**/en/');
+test('the root goes to English', async ({ request }) => {
+  const response = await request.get('/', { maxRedirects: 0 });
+  expect(response.status()).toBe(302);
+  expect(response.headers().location).toBe('/en/');
+});
+
+for (const [path, lang, title] of [
+  ['/nope', 'en', 'Page not found'],
+  ['/en/nope/', 'en', 'Page not found'],
+  ['/es/nope/', 'es', 'Página no encontrada'],
+] as const) {
+  test(`${path} answers 404 in its language`, async ({ page }) => {
+    expect((await page.goto(path))?.status()).toBe(404);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('h1')).toHaveText(title);
+    await page.locator('main .btn').click();
+    await page.waitForURL(`**/${lang}/`);
+  });
+}
+
+test('pages and errors carry the security headers', async ({ request }) => {
+  for (const path of ['/en/', '/es/nope/']) {
+    const headers = (await request.get(path)).headers();
+    expect(headers['content-security-policy']).toContain("default-src 'none'; script-src 'self'; style-src 'self';");
+    expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
+    expect(headers['x-content-type-options']).toBe('nosniff');
+    expect(headers['referrer-policy']).toBe('no-referrer');
+    expect(headers['strict-transport-security']).toBeTruthy();
+    expect(headers['permissions-policy']).toContain('camera=()');
+  }
+});
+
+test('named files are kept for a year and pages are always checked', async ({ page, request }) => {
+  await page.goto('/en/');
+  const style = await page.locator('link[rel="stylesheet"]').first().getAttribute('href');
+  expect((await request.get(style!)).headers()['cache-control']).toBe('public, max-age=31536000, immutable');
+  expect((await request.get('/en/')).headers()['cache-control']).toBe('public, max-age=0, must-revalidate');
 });
 
 test('changing language keeps the page, and the theme is remembered', async ({ page }) => {
