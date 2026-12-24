@@ -30,7 +30,7 @@
 </p>
 
 > [!NOTE]
-> **The website is in development** and is not online yet. To get Nido, go to the app's [Releases](https://github.com/luiiscarlos/nido/releases/latest) page.
+> This repository holds the website only. To get Nido, go to the app's [Releases](https://github.com/luiiscarlos/nido/releases/latest) page.
 
 ## Highlights
 

@@ -1,6 +1,6 @@
 # Cola de tareas
 
-- [ ] Publicar en Cloudflare: conectar el repo, integrar `develop` en `main` y quitar del README el aviso de que no está en línea
+- [~] Publicar la versión 1.0.0 en Cloudflare: integrar `develop` en `main`, crear el tag, conectar el repo y poner el enlace en el README
 
 ## Hechas
 
