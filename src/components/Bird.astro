@@ -1,0 +1,11 @@
+---
+import BirdPaths from './BirdPaths.astro';
+
+interface Props {
+  class?: string;
+}
+---
+
+<svg class:list={['w-full overflow-visible', Astro.props.class]} viewBox="8 11 48 42" aria-hidden="true">
+  <BirdPaths />
+</svg>

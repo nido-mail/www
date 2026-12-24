@@ -1,0 +1,25 @@
+/* Screenshots of Nido with made-up mail, 1920 x 1200. Only the current theme's file is downloaded */
+.shot-nido {
+  background-image: url('../assets/nido-dark.webp');
+}
+[data-mode='light'] .shot-nido {
+  background-image: url('../assets/nido-light.webp');
+}
+.shot-muted {
+  background-image: url('../assets/muted-dark.webp');
+}
+[data-mode='light'] .shot-muted {
+  background-image: url('../assets/muted-light.webp');
+}
+.shot-select {
+  background-image: url('../assets/select-dark.webp');
+}
+[data-mode='light'] .shot-select {
+  background-image: url('../assets/select-light.webp');
+}
+.shot-compose {
+  background-image: url('../assets/compose-dark.webp');
+}
+[data-mode='light'] .shot-compose {
+  background-image: url('../assets/compose-light.webp');
+}
