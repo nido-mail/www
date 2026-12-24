@@ -1,0 +1,152 @@
+---
+import Bird from '../../components/Bird.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import DownloadButton from '../../components/DownloadButton.astro';
+import Facets from '../../components/Facets.astro';
+import Icon from '../../components/Icon.astro';
+import { langPaths, useT, type Lang } from '../../i18n';
+import Layout from '../../layouts/Layout.astro';
+import { FILES, RELEASE, VERSION } from '../../site';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const title = t('Download Nido', 'Descargar Nido');
+const installers = [
+  {
+    name: t('Windows, 64-bit', 'Windows, 64 bits'),
+    text: t('Windows 10 or 11. Almost every PC.', 'Windows 10 u 11. Casi cualquier PC.'),
+    file: FILES.windows,
+    size: t('7.3 MB', '7,3 MB'),
+  },
+  {
+    name: t('Windows, 32-bit', 'Windows, 32 bits'),
+    text: t('Only for older 32-bit systems.', 'Solo para sistemas antiguos de 32 bits.'),
+    file: FILES.windows32,
+    size: t('6.6 MB', '6,6 MB'),
+  },
+  {
+    name: 'Debian, Ubuntu',
+    text: t('Debian 12, Ubuntu 22.04 or later, 64-bit.', 'Debian 12, Ubuntu 22.04 o posterior, 64 bits.'),
+    file: FILES.linux,
+    size: t('13.4 MB', '13,4 MB'),
+  },
+];
+const sectionTitle = 'mb-[26px] text-[clamp(28px,3.2vw,40px)]';
+const section = 'mt-[clamp(56px,8vw,100px)]';
+const two = 'grid grid-cols-2 gap-x-[clamp(28px,6vw,96px)] gap-y-9 max-md:grid-cols-1';
+---
+
+<Layout
+  lang={lang}
+  title={`${title} · Nido`}
+  description={t('Nido installers for Windows, Debian and Ubuntu.', 'Instaladores de Nido para Windows, Debian y Ubuntu.')}
+>
+  <section class="relative isolate overflow-clip pt-[clamp(36px,6vw,84px)] pb-[clamp(60px,8vw,110px)]">
+    <Facets />
+    <div class="wrap grid grid-cols-[minmax(0,7fr)_minmax(0,4fr)] items-center gap-10 max-md:grid-cols-1">
+      <div>
+        <h1>{title}</h1>
+        <p class="mt-[18px] text-lg">
+          {
+            t(
+              `Version ${VERSION}, published on December 23, 2026.`,
+              `Versión ${VERSION}, publicada el 23 de diciembre de 2026.`,
+            )
+          }{' '}
+          <span class="windows:hidden linux:hidden">
+            {
+              t(
+                'Nido runs on Windows and Linux computers. There is no version for Mac or phones.',
+                'Nido funciona en ordenadores con Windows o Linux. No hay versión para Mac ni para móviles.',
+              )
+            }
+          </span>
+        </p>
+        <div class="mt-7 flex flex-wrap gap-2.5">
+          <DownloadButton lang={lang} versions="#installers" />
+          <a class="btn btn-quiet" href={`/${lang}/release-notes/`}>{t('See what’s new', 'Ver novedades')}</a>
+        </div>
+      </div>
+      <Bird class="max-w-[360px] justify-self-end max-md:hidden" />
+    </div>
+  </section>
+
+  <div class="wrap pt-[clamp(40px,5vw,72px)] pb-[clamp(72px,9vw,130px)]">
+    <section id="installers">
+      <h2 class={sectionTitle}>{t('All installers', 'Todos los instaladores')}</h2>
+      <ul class="border-t border-line">
+        {
+          installers.map(({ name, text, file, size }) => (
+            <li class="grid grid-cols-[minmax(0,5fr)_minmax(0,5fr)_auto] items-center gap-x-6 gap-y-2 border-b border-line py-6 max-md:grid-cols-1">
+              <div>
+                <h3>{name}</h3>
+                <span class="text-mut">{text}</span>
+              </div>
+              <code class="text-sm wrap-anywhere text-mut">{file}</code>
+              <a
+                class="btn btn-quiet max-md:mt-2 max-md:justify-self-start"
+                href={`${RELEASE}/${file}`}
+                aria-label={`${t('Download', 'Descargar')} ${file}, ${size}`}
+              >
+                <Icon name="down" />
+                {size}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class={section}>
+      <h2 class={sectionTitle}>{t('Two warnings you will see', 'Dos avisos que verás')}</h2>
+      <div class={two}>
+        <div>
+          <h3 class="mb-2.5">{t('Windows doesn’t know the installer yet', 'El instalador no está firmado')}</h3>
+          <p class="text-mut">
+            {
+              t(
+                'It isn’t signed, so SmartScreen will stop it. Choose More info, then Run anyway. Nido installs for your user only and needs no administrator rights.',
+                'Por eso Windows lo detendrá con un aviso de SmartScreen. Pulsa Más información y después Ejecutar de todas formas. Nido se instala solo para tu usuario y no pide permisos de administrador.',
+              )
+            }
+          </p>
+        </div>
+        <div>
+          <h3 class="mb-2.5">{t('Google hasn’t verified Nido yet', 'Google aún no ha verificado Nido')}</h3>
+          <p class="text-mut">
+            {
+              t(
+                'You’ll see a warning when you sign in, and Google only lets in accounts that we have added by hand. Verification is planned.',
+                'Verás un aviso al iniciar sesión, y Google solo deja entrar a las cuentas que hemos añadido a mano. La verificación está prevista.',
+              )
+            }
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class={section}>
+      <h2 class={sectionTitle}>{t('Check your download', 'Comprueba la descarga')}</h2>
+      <p class="text-mut">
+        {
+          t(
+            'Compare the file with the list published with every version. This detects a damaged download; it doesn’t prove who built it.',
+            'Compara el archivo con la lista publicada con cada versión. Detecta una descarga dañada, pero no demuestra quién la creó.',
+          )
+        }{' '}
+        <a class="underline" href={`${RELEASE}/SHA256SUMS.txt`}>SHA256SUMS.txt</a>
+      </p>
+      <div class:list={[two, 'mt-[26px]']}>
+        <div>
+          <h3>Windows</h3>
+          <CodeBlock lang={lang} code={`Get-FileHash .\\${FILES.windows}`} />
+        </div>
+        <div>
+          <h3>Linux</h3>
+          <CodeBlock lang={lang} code="sha256sum -c --ignore-missing SHA256SUMS.txt" />
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
