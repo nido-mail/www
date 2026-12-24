@@ -1,6 +1,6 @@
 # Cola de tareas
 
-- [ ] Preparar el alojamiento en Cloudflare: redirección de `/`, cabeceras de seguridad y página 404
+- [ ] Publicar en Cloudflare: conectar el repo, integrar `develop` en `main` y quitar del README el aviso de que no está en línea
 
 ## Hechas
 
@@ -13,3 +13,4 @@
 - [x] Página de privacidad
 - [x] CI con lint, tipos, pruebas unitarias y pruebas en Chromium, Firefox y WebKit
 - [x] Licencia MPL-2.0 y README con el estilo del de la app
+- [x] Preparar el alojamiento en Cloudflare: redirección de `/`, cabeceras de seguridad y página 404

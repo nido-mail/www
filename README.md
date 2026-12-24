@@ -107,7 +107,7 @@ You need [Node.js](https://nodejs.org) 22.23.4 or later.
 npm ci
 npm run dev      # local server with hot reload
 npm run build    # type check, then the static site in dist/
-npm run preview  # serve that build
+npm run preview  # serve that build as Cloudflare does
 ```
 
 Check your changes the way CI does:
@@ -131,6 +131,7 @@ npm run test:e2e                 # the site in the three browsers
 | `src/site.ts` | Nido's current version and its download links. |
 | `src/styles/global.css` | Colors, fonts and shared styles. |
 | `tests/` | Unit tests and browser tests. |
+| `wrangler.jsonc` | Cloudflare hosting. The security headers and redirects are in `public/`. |
 | `public/boot.js` | Sets the theme and the system before the page is painted. |
 
 The task queue (`docs/QUEUE.md`) and the project rules (`CLAUDE.md`) are in Spanish.
