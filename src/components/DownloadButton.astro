@@ -1,0 +1,20 @@
+---
+import { useT, type Lang } from '../i18n';
+import { FILES, RELEASE } from '../site';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+// All three are in the page; boot.js says which system this is and CSS shows the right one
+---
+
+<a class="btn hidden windows:inline-flex" href={`${RELEASE}/${FILES.windows}`}>
+  <Icon name="down" />{t('Download for Windows', 'Descargar para Windows')}
+</a>
+<a class="btn hidden linux:inline-flex" href={`${RELEASE}/${FILES.linux}`}>
+  <Icon name="down" />{t('Download for Linux', 'Descargar para Linux')}
+</a>
+<a class="btn windows:hidden linux:hidden" href={`/${lang}/download/`}>{t('See versions', 'Ver versiones')}</a>

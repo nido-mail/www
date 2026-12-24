@@ -1,0 +1,105 @@
+---
+import { useT, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const t = useT(Astro.props.lang);
+const steps = [
+  {
+    shot: 'shot-nido',
+    title: t('Every account, one inbox', 'Todas tus cuentas, una bandeja'),
+    text: t(
+      'Read all your accounts together: unread, starred, attachments, today. Reorder the mailboxes or hide the ones you don’t use.',
+      'Lee el correo de todas tus cuentas en el mismo sitio, con bandejas para los no leídos, los destacados, los adjuntos o lo de hoy. Puedes cambiarlas de orden y ocultar las que no uses.',
+    ),
+  },
+  {
+    shot: 'shot-muted',
+    title: t('Noisy threads stay out', 'Silencia los hilos que no te interesan'),
+    text: t(
+      'Mute a conversation and new replies never bring it back to the inbox. Pin the ones that matter to the top.',
+      'Aunque sigan llegando respuestas, la conversación no vuelve a la bandeja. Las que sí te importan puedes fijarlas arriba.',
+    ),
+  },
+  {
+    shot: 'shot-select',
+    title: t('Clear many at once', 'Ordena varios correos de golpe'),
+    text: t(
+      'Pick a few messages, then archive, label, move or delete them together. Every action is also on the right-click menu.',
+      'Selecciona unos cuantos y archívalos, etiquétalos, muévelos o bórralos juntos. También puedes hacerlo con el botón derecho.',
+    ),
+  },
+  {
+    shot: 'shot-compose',
+    title: t('Write without friction', 'Escribe y olvídate de guardar'),
+    text: t(
+      'Formatting, attachments and quotes that keep their format. Drafts save as you type, and the spell checker never sends your text anywhere.',
+      'Los borradores se guardan mientras escribes. Puedes dar formato y adjuntar archivos, y las citas conservan su aspecto. El corrector no envía tu texto a ningún sitio.',
+    ),
+  },
+];
+---
+
+<section class="wrap pt-[clamp(72px,10vw,150px)]">
+  <h2 class="max-w-[17ch]">{t('Less inbox to look after', 'Para pasar menos rato en la bandeja')}</h2>
+  <div class="grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-[clamp(28px,6vw,96px)] max-tab:block">
+    <div>
+      {
+        steps.map(({ shot, title, text }) => (
+          <div
+            class="flex min-h-[76vh] flex-col justify-center gap-3.5 last:min-h-[calc(100vh-72px)] max-tab:min-h-0! max-tab:pt-12"
+            data-step
+          >
+            <h3 class="text-[clamp(24px,2.5vw,32px)]">{title}</h3>
+            <p class="max-w-[44ch] text-[17px] text-mut">{text}</p>
+            <div class:list={['shot mt-2.5 rounded-xl tab:hidden', shot]} role="img" aria-label={title} />
+          </div>
+        ))
+      }
+    </div>
+    <div class="max-tab:hidden" aria-hidden="true">
+      <div class="view">
+        {steps.map(({ shot }, i) => <div class:list={['shot absolute inset-0', shot]} data-view data-on={i === 0} />)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .view {
+    position: sticky;
+    top: 104px;
+    width: min(100%, (100vh - 140px) * 0.77);
+    aspect-ratio: 924 / 1200;
+    margin: 4vh 0 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow:
+      var(--lift),
+      0 0 0 1px var(--line);
+  }
+  /* The left 924 of 1920 px */
+  .shot {
+    aspect-ratio: 924 / 1200;
+    background-color: var(--raise);
+    background-size: 207.8% auto;
+    background-repeat: no-repeat;
+  }
+  /* The whole writing pane, 996 px wide; its own colour fills the rest */
+  .shot.shot-compose {
+    background-color: var(--pane);
+    background-size: 192.77% auto;
+    background-position: 100% 0;
+  }
+  [data-step] .shot {
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .view .shot {
+    opacity: 0;
+    transition: opacity 0.3s var(--ease-out);
+  }
+  .view .shot[data-on='true'] {
+    opacity: 1;
+  }
+</style>

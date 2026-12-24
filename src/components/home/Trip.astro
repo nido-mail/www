@@ -1,0 +1,84 @@
+---
+import { useT, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const t = useT(Astro.props.lang);
+---
+
+<div class="route" data-scrub="0.88 0.32">
+  <div class="fly">
+    {/* Two poses swapped by the scroll, never tweened: wings down, which is the logo, and wings up */}
+    <svg class="w-full overflow-visible" viewBox="8 11 48 42" aria-hidden="true">
+      <g class="down">
+        <polygon class="fill-w2" points="8,46 34,19 56,31 40,46"></polygon>
+        <polygon class="fill-w3" points="8,46 20,37 37,37 40,46 27,53"></polygon>
+        <polygon class="fill-w1" points="8,46 34,19 40,46"></polygon>
+        <polygon class="fill-w3" points="37.5,15 39,11 47,13 40.5,18"></polygon>
+        <polygon class="fill-w1" points="34,19 39,11 42,20"></polygon>
+      </g>
+      <g class="up">
+        <polygon class="fill-w2" points="27,27 36,20 45,-7 30,8"></polygon>
+        <polygon class="fill-w3" points="3,45 9,50 21,42 30,34 18,33"></polygon>
+        <polygon class="fill-w3" points="14,40 30,30 45,29 34,42 21,42"></polygon>
+        <polygon class="fill-w4" points="14,40 34,19 41,20 45,29 28,37"></polygon>
+        <polygon class="fill-w1" points="18,36 35,20 23,-8 11,12"></polygon>
+        <polygon class="fill-w3" points="37.5,15 39,11 47,13 40.5,18"></polygon>
+        <polygon class="fill-w1" points="34,19 39,11 42,20"></polygon>
+      </g>
+    </svg>
+  </div>
+  <div class="max-w-[42%]">
+    <b class="stop">{t('Your provider', 'Tu proveedor')}</b>
+    <span class="text-mut">{t('Where your mail arrives', 'Donde llega tu correo')}</span>
+  </div>
+  <div class="max-w-[42%] text-right">
+    <b class="stop">{t('Your computer', 'Tu equipo')}</b>
+    <span class="text-mut">{t('Encrypted database', 'Base de datos cifrada')}</span>
+  </div>
+</div>
+
+<style>
+  .route {
+    /* Where the bird rests without motion or scripts */
+    --p: 0.46;
+    /* 1 while the wings are up: as soon as it moves, and once more on the way */
+    --wings: calc(
+      clamp(0, (var(--p) - 0.01) * 10000, 1) - clamp(0, (var(--p) - 0.28) * 10000, 1) +
+        clamp(0, (var(--p) - 0.52) * 10000, 1) - clamp(0, (var(--p) - 0.78) * 10000, 1)
+    );
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-block: clamp(156px, 17vw, 220px) clamp(48px, 6vw, 80px);
+    padding-top: 18px;
+    border-top: 2px dashed var(--f4);
+  }
+  .stop {
+    display: block;
+    font: 620 clamp(19px, 2.4vw, 28px) / 1.15 var(--font-disp);
+  }
+  .fly {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: calc(100% * var(--p));
+    width: clamp(76px, 9vw, 120px);
+    transform: translateX(calc(-100% * var(--p)));
+  }
+  .down {
+    opacity: calc(1 - var(--wings));
+  }
+  .up {
+    opacity: var(--wings);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-js]) .route {
+      --p: 0;
+    }
+    .fly svg {
+      transform: translateY(calc(-48px * var(--p) * (1 - var(--p)))) rotate(calc(14deg * var(--p) - 6deg));
+    }
+  }
+</style>

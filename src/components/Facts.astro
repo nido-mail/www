@@ -1,0 +1,23 @@
+---
+interface Props {
+  items: { title: string; text: string; link?: { href: string; label: string } }[];
+}
+---
+
+<dl class="grid grid-cols-2 gap-x-[clamp(28px,6vw,96px)] max-sm:grid-cols-1">
+  {
+    Astro.props.items.map(({ title, text, link }) => (
+      <div class="border-t border-f4 pt-5 pb-7">
+        <dt class="mb-1.5 font-disp text-[21px] leading-tight font-[620]">{title}</dt>
+        <dd class="max-w-[52ch] text-mut">
+          {text}{' '}
+          {link && (
+            <a class="underline" href={link.href}>
+              {link.label}
+            </a>
+          )}
+        </dd>
+      </div>
+    ))
+  }
+</dl>
