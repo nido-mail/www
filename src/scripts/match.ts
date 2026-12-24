@@ -3,7 +3,7 @@ const plain = (s: string) => [...s].map((c) => c.normalize('NFD')[0]!.toLowerCas
 
 /** Splits `text` around the first place where `query` appears; null if it doesn't. */
 export function split(text: string, query: string): [before: string, hit: string, after: string] | null {
-  const wanted = plain(query.trim());
+  const wanted = plain(query.trim().normalize('NFC'));
   const at = plain(text).indexOf(wanted);
   if (at < 0) return null;
   const end = at + wanted.length;
