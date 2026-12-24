@@ -1,6 +1,5 @@
 # Cola de tareas
 
-- [~] Página de privacidad
 - [ ] Preparar el alojamiento en Cloudflare: redirección de `/`, cabeceras de seguridad y página 404
 
 ## Hechas
@@ -11,3 +10,5 @@
 - [x] Portada
 - [x] Página de descarga
 - [x] Guía y notas de versión
+- [x] Página de privacidad
+- [x] Licencia MPL-2.0 y README con el estilo del de la app
