@@ -1,0 +1,112 @@
+---
+import Bird from '../Bird.astro';
+
+interface Props {
+  label: string;
+}
+---
+
+<div class="stage" data-scrub="1 0.14">
+  <div class="win" role="img" aria-label={Astro.props.label}>
+    <div class="perch"><Bird /></div>
+    <div class="pane left shot-nido"></div>
+    <div class="pane middle shot-nido"></div>
+    <div class="pane right shot-nido"></div>
+    <div class="whole shot-nido"></div>
+  </div>
+</div>
+
+<style>
+  /* --p goes from 0 (folded) to 1 with the scroll. The window is flat at 5/6; then the bird leaves */
+  .stage {
+    --p: 1;
+    --open: min(var(--p) * 1.2, 1);
+    --fold: calc(1 - var(--open));
+    --gone: clamp(0, (var(--p) * 1.2 - 0.75) / 0.45, 1);
+    margin-block: clamp(66px, 9vw, 120px) clamp(56px, 8vw, 120px);
+    perspective: 1900px;
+  }
+  .win {
+    position: relative;
+    aspect-ratio: 1920 / 1200;
+    transform-style: preserve-3d;
+    transform: rotateX(calc(9deg * var(--fold)));
+  }
+  .win::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    box-shadow: var(--lift);
+    opacity: var(--open);
+    transform: translateZ(-1px);
+  }
+  .pane {
+    position: absolute;
+    inset-block: 0;
+    overflow: hidden;
+    background-color: var(--raise);
+    background-repeat: no-repeat;
+    box-shadow: 0 40px 70px -30px rgb(from var(--shade) r g b / calc(var(--fold) * 0.9));
+  }
+  .pane::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(var(--from, 0deg), var(--shade), transparent 85%);
+    opacity: calc(var(--dim, 0) * var(--fold));
+  }
+  /* The three cuts follow the app's own columns: 353, 570 and 997 of 1920 px */
+  .left {
+    --from: 270deg;
+    --dim: 0.42;
+    left: 0;
+    width: 18.385%;
+    background-size: 543.91% 100%;
+    border-radius: 12px 0 0 12px;
+    transform-origin: right;
+    transform: rotateY(calc(46deg * var(--fold)));
+  }
+  .middle {
+    left: 18.385%;
+    width: 29.688%;
+    background-size: 336.84% 100%;
+    background-position: 26.148% 0;
+  }
+  .right {
+    --from: 90deg;
+    --dim: 0.3;
+    left: 48.073%;
+    width: 51.927%;
+    background-size: 192.58% 100%;
+    background-position: 100% 0;
+    border-radius: 0 12px 12px 0;
+    transform-origin: left;
+    transform: rotateY(calc(-24deg * var(--fold)));
+  }
+  /* Once flat, one picture covers the three sheets, so no joins are left */
+  .whole {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background-size: 100% 100%;
+    opacity: clamp(0, (var(--open) - 0.999) * 2000, 1);
+  }
+  .perch {
+    position: absolute;
+    z-index: 2;
+    left: 24%;
+    bottom: calc(100% - 1.1%);
+    width: clamp(64px, 10vw, 132px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-js]) .stage {
+      --p: 0;
+    }
+    .perch {
+      opacity: calc(1 - var(--gone) * var(--gone));
+      transform: translate(calc(120px * var(--gone) * var(--gone)), calc(-90px * var(--gone) * var(--gone)))
+        rotate(calc(-10deg * var(--gone) * var(--gone)));
+    }
+  }
+</style>

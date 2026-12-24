@@ -1,0 +1,20 @@
+---
+import Bird from '../../components/Bird.astro';
+import { langPaths, useT, type Lang } from '../../i18n';
+import Layout from '../../layouts/Layout.astro';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const title = t('Page not found', 'Página no encontrada');
+const intro = t('This page doesn’t exist or has moved.', 'Esta página no existe o ha cambiado de sitio.');
+---
+
+<Layout lang={lang} title={`${title} · Nido`} description={intro}>
+  <div class="wrap pt-[clamp(36px,6vw,84px)] pb-[clamp(72px,9vw,130px)]">
+    <Bird class="mb-10 max-w-32" />
+    <h1>{title}</h1>
+    <p class="mt-4 mb-9 text-lg">{intro}</p>
+    <a class="btn" href={`/${lang}/`}>{t('Go to the home page', 'Ir a la portada')}</a>
+  </div>
+</Layout>

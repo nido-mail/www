@@ -18,3 +18,8 @@ dist/
 Thumbs.db
 desktop.ini
 *.log
+
+# Pruebas
+playwright-report/
+.wrangler/
+test-results/

@@ -1,0 +1,161 @@
+---
+import { langPaths, useT, type Lang } from '../../i18n';
+import Layout from '../../layouts/Layout.astro';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const title = t('Release notes', 'Notas de versión');
+const intro = t(
+  'What changed in each version of Nido, newest first.',
+  'Qué cambia en cada versión de Nido, de la más reciente a la primera.',
+);
+const added = t('New', 'Novedades');
+const changed = t('Changes', 'Cambios');
+const fixed = t('Fixes', 'Correcciones');
+const before = t('Before updating', 'Antes de actualizar');
+const dec23 = t('December 23, 2026', '23 de diciembre de 2026');
+
+const releases: { version: string; date: string; groups: [string, string[]][] }[] = [
+  {
+    version: '0.2.2',
+    date: dec23,
+    groups: [
+      [
+        added,
+        [
+          t(
+            'Closing the window keeps Nido running in the background. You can choose to minimize or quit instead.',
+            'Al cerrar la ventana, Nido sigue en segundo plano. Puedes elegir que se minimice o se cierre.',
+          ),
+          t('Installers for 32-bit Windows and for Debian and Ubuntu.', 'Instaladores para Windows de 32 bits y para Debian y Ubuntu.'),
+          t('New-mail notifications on Linux too.', 'Avisos de correo nuevo también en Linux.'),
+        ],
+      ],
+    ],
+  },
+  {
+    version: '0.2.1',
+    date: dec23,
+    groups: [
+      [
+        added,
+        [
+          t(
+            'A Windows notification when mail arrives, with buttons to mark it as read or move it to the trash.',
+            'Aviso de Windows cuando llega correo, con botones para marcarlo como leído o moverlo a la papelera.',
+          ),
+        ],
+      ],
+      [
+        fixed,
+        [
+          t(
+            'Reply goes to the address the message asks for, when it isn’t the sender’s.',
+            'Responder usa la dirección que pide el mensaje, cuando no es la del remitente.',
+          ),
+        ],
+      ],
+      [
+        before,
+        [
+          t(
+            'The local database is upgraded, and earlier versions can no longer read it.',
+            'La base de datos local se actualiza y las versiones anteriores ya no podrán leerla.',
+          ),
+        ],
+      ],
+    ],
+  },
+  {
+    version: '0.2.0',
+    date: dec23,
+    groups: [
+      [
+        added,
+        [
+          t('Outbox: messages written offline are sent when you’re back.', 'Bandeja de salida: lo que escribes sin conexión se envía al volver.'),
+          t('Text formatting, and quotes that keep theirs.', 'Formato de texto, y citas que conservan el suyo.'),
+          t('Built-in spell checker in English and Spanish.', 'Corrector propio en español e inglés.'),
+          t('The app in English or Spanish, with 24- or 12-hour time.', 'La app en español o inglés, con hora de 24 o 12 horas.'),
+          t('Muted threads, with their own mailbox.', 'Hilos silenciados, con su propia bandeja.'),
+          t(
+            'More mailboxes: To or Cc, Attachments, Today and one inbox per account.',
+            'Más bandejas: Para o Cc, Adjuntos, Hoy y una por cuenta.',
+          ),
+        ],
+      ],
+      [
+        changed,
+        [
+          t('New colors in both themes, and a redesigned list.', 'Colores nuevos en los dos temas y lista rediseñada.'),
+          t('Filter and sort in a single menu.', 'Filtro y orden en un solo menú.'),
+          t('Syncs every minute and when you come back to the window.', 'Se sincroniza cada minuto y al volver a la ventana.'),
+        ],
+      ],
+      [
+        before,
+        [
+          t(
+            'The local database is upgraded, and 0.1.0 can no longer read it.',
+            'La base de datos local se actualiza y la 0.1.0 ya no podrá leerla.',
+          ),
+        ],
+      ],
+    ],
+  },
+  {
+    version: '0.1.0',
+    date: t('December 21, 2026', '21 de diciembre de 2026'),
+    groups: [
+      [
+        t('First version', 'Primera versión'),
+        [
+          t(
+            'For Windows, with several Gmail accounts and unified mailboxes.',
+            'Para Windows, con varias cuentas de Gmail y bandejas unificadas.',
+          ),
+          t('Encrypted local copy, readable offline.', 'Copia local cifrada, que se lee sin conexión.'),
+          t(
+            'Read, search, archive, label, move, write and reply, with attachments and drafts.',
+            'Leer, buscar, archivar, etiquetar, mover, escribir y responder, con adjuntos y borradores.',
+          ),
+          t(
+            'Remote images blocked, and confirmation before opening a link.',
+            'Imágenes remotas bloqueadas y confirmación antes de abrir un enlace.',
+          ),
+        ],
+      ],
+    ],
+  },
+];
+---
+
+<Layout lang={lang} title={`${title} · Nido`} description={intro}>
+  <div class="wrap pt-[clamp(36px,6vw,84px)] pb-[clamp(72px,9vw,130px)]">
+    <h1>{title}</h1>
+    <p class="mt-4 mb-[clamp(36px,5vw,64px)] text-lg text-mut">{intro}</p>
+    {
+      releases.map(({ version, date, groups }) => (
+        <article class="grid grid-cols-[220px_minmax(0,1fr)] gap-x-[clamp(32px,7vw,110px)] gap-y-4 border-t border-line py-11 max-md:grid-cols-1">
+          <header class="sticky top-[100px] self-start max-md:static">
+            <h2 class="text-[38px]">{version}</h2>
+            <span class="text-mut">{date}</span>
+          </header>
+          <div class="prose">
+            {groups.map(([heading, items]) => (
+              <>
+                <h3>{heading}</h3>
+                <ul>
+                  {items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </>
+            ))}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</Layout>

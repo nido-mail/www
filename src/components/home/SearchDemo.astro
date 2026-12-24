@@ -1,0 +1,69 @@
+---
+import { useT, type Lang } from '../../i18n';
+import Icon from '../Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const t = useT(Astro.props.lang);
+// Invented people and messages, like the ones in the screenshots
+const mail = [
+  ['Martha Reed', '17:46', t('New website proposal', 'Propuesta de la web nueva'), t('Here is the proposal with the changes', 'Aquí va la propuesta con los cambios')],
+  [t('Central Library', 'Biblioteca Central'), '15:46', t('Your hold is ready', 'Tu reserva está lista'), t('You can pick it up until Friday', 'Puedes recogerla hasta el viernes')],
+  ['Nora Vale', t('Dec 22', '22 dic'), t('Renovation quote', 'Presupuesto de la reforma'), t('Both kitchen options are attached', 'Van las dos opciones de cocina')],
+  ['North Rail', t('Dec 21', '21 dic'), t('Your tickets', 'Tus billetes'), t('Departure at 08:15 from platform 4', 'Salida a las 08:15 desde la vía 4')],
+  ['Paul Ford', t('Dec 20', '20 dic'), t('Lunch on Thursday?', '¿Comemos el jueves?'), t('There is a new place near the office', 'Hay un sitio nuevo cerca de la oficina')],
+  ['Studio Lamp', t('Dec 19', '19 dic'), t('December invoice', 'Factura de diciembre'), t('Thank you for your order', 'Gracias por tu pedido')],
+  ['Green Power', t('Dec 18', '18 dic'), t('Your invoice is ready', 'Tu factura está lista'), t('Due on January 5', 'Vence el 5 de enero')],
+];
+---
+
+<div class="rounded-[18px] bg-bg p-4 shadow-lift transition-colors duration-300">
+  <label class="flex items-center gap-3 rounded-full bg-f2 px-[18px] text-mut focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink">
+    <Icon name="find" />
+    <input
+      class="h-12 flex-1 text-ink outline-none placeholder:text-mut placeholder:opacity-100 [&::-webkit-search-cancel-button]:hidden"
+      id="demo-search"
+      type="search"
+      autocomplete="off"
+      spellcheck="false"
+      aria-label={t('Search the sample mail', 'Buscar en el correo de ejemplo')}
+      placeholder={t('Try “invoice”', 'Prueba con «factura»')}
+    />
+  </label>
+  <div class="mt-2.5 h-[316px] overflow-hidden" aria-live="polite">
+    <ul id="demo-mail">
+      {
+        mail.map(([from, date, subject, preview], i) => (
+          <li class="h-[79px] border-b border-line px-2.5 py-3 leading-[1.45]" hidden={i > 3}>
+            <div class="flex justify-between gap-3">
+              <b class="truncate font-semibold" data-text>{from}</b>
+              <span class="text-sm text-mut" data-text>{date}</span>
+            </div>
+            <div class="truncate text-[15px] text-mut">
+              <span data-text>{subject}</span> · <span data-text>{preview}</span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="px-2.5 py-3 text-mut" id="demo-none" hidden>
+      {t('No sample mail matches. Try “invoice” or “Friday”.', 'Ningún correo de ejemplo coincide. Prueba con «factura» o «viernes».')}
+    </p>
+  </div>
+</div>
+<p class="mt-5 text-lg text-mut">
+  {t('A small demo with sample mail. In Nido, the same box searches all your accounts.', 'Esto es una demostración con correos de ejemplo. El buscador de Nido mira en todas tus cuentas.')}
+</p>
+
+<script>
+  import '../../scripts/search-demo';
+</script>
+
+<style is:global>
+  #demo-mail mark {
+    border-radius: 3px;
+    background: var(--w1);
+    color: var(--bg);
+  }
+</style>

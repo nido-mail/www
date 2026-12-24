@@ -1,0 +1,232 @@
+---
+import Bird from '../../components/Bird.astro';
+import DownloadButton from '../../components/DownloadButton.astro';
+import Facets from '../../components/Facets.astro';
+import Facts from '../../components/Facts.astro';
+import AppWindow from '../../components/home/AppWindow.astro';
+import SearchDemo from '../../components/home/SearchDemo.astro';
+import Tour from '../../components/home/Tour.astro';
+import Trip from '../../components/home/Trip.astro';
+import { langPaths, useT, type Lang } from '../../i18n';
+import Layout from '../../layouts/Layout.astro';
+import { GITHUB } from '../../site';
+import '../../styles/shots.css';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const title = t('All your email in one calm window', 'Todo tu correo en una ventana, sin ruido');
+const description = t(
+  'A fast desktop email app, built in Rust. Your mail stays encrypted on your own computer, with no servers in between, no tracking and no ads.',
+  'Una app de correo para el escritorio, rápida y hecha en Rust. Tus mensajes se guardan cifrados en tu equipo. No hay servidores de por medio, ni rastreo, ni anuncios.',
+);
+
+const speed = [
+  {
+    title: t('A compiled core', 'Un núcleo compilado'),
+    text: t(
+      'Syncing, storing and searching your mail run as compiled code, not as scripts in a browser tab.',
+      'Nido sincroniza, guarda y busca tu correo con código compilado, sin depender de una pestaña del navegador.',
+    ),
+  },
+  {
+    title: t('Search has an index', 'Búsqueda con índice propio'),
+    text: t(
+      'Downloaded mail is indexed on your computer. Nido looks there and asks your provider for the rest.',
+      'Nido indexa en tu equipo el correo descargado. Busca ahí y le pide el resto a tu proveedor.',
+    ),
+  },
+  {
+    title: t('Long lists stay light', 'Da igual lo larga que sea la lista'),
+    text: t(
+      'Nido only draws the messages you can see, however many there are in the mailbox.',
+      'Nido solo dibuja los mensajes que tienes a la vista, por muchos que haya en la bandeja.',
+    ),
+  },
+  {
+    title: t('A 7.3 MB installer', 'Un instalador de 7,3 MB'),
+    text: t(
+      'Nido uses the web view your system already has, so it doesn’t bring a whole browser with it.',
+      'Nido aprovecha el visor web de tu sistema, así que no necesita traer un navegador entero.',
+    ),
+  },
+];
+const privacy = [
+  {
+    title: t('Encrypted on disk', 'Cifrado en el disco'),
+    text: t(
+      'Messages live in a SQLCipher database. Its key stays in your system’s credential store, so there is no extra password to remember.',
+      'Los mensajes se guardan en una base de datos SQLCipher y la clave, en el almacén de credenciales del sistema. No tienes que recordar otra contraseña.',
+    ),
+  },
+  {
+    title: t('Images wait for you', 'Imágenes remotas bloqueadas'),
+    text: t(
+      'Remote images are blocked until you ask for them, so senders can’t tell when you opened a message.',
+      'Solo se cargan si tú lo pides. Así el remitente no sabe cuándo has abierto el mensaje.',
+    ),
+  },
+  {
+    title: t('Links show where they go', 'Enlaces con la dirección a la vista'),
+    text: t(
+      'Nido shows you the real address before your browser opens.',
+      'Antes de abrir el navegador, Nido te enseña la dirección real.',
+    ),
+  },
+  {
+    title: t('Open source', 'Código abierto'),
+    text: t(
+      'Don’t take our word for it. The code is public under MPL-2.0.',
+      'El código es público, con licencia MPL-2.0, y cualquiera puede revisarlo.',
+    ),
+    link: { href: GITHUB, label: t('Read it on GitHub', 'Léelo en GitHub') },
+  },
+];
+const daily = [
+  {
+    title: t('Keeps going offline', 'También sin conexión'),
+    text: t(
+      'Read and search what you’ve downloaded. What you write waits in the outbox and goes out when you’re back.',
+      'Puedes leer el correo descargado y buscar en él. Lo que escribas se queda en la bandeja de salida y se envía cuando recuperes la conexión.',
+    ),
+  },
+  {
+    title: t('Checks your spelling', 'Corrector ortográfico propio'),
+    text: t(
+      'In English and Spanish from the start, with more languages to download.',
+      'Viene con español e inglés, y puedes descargar más idiomas.',
+    ),
+  },
+  {
+    title: t('Tells you, then gets out of the way', 'Avisos con botones'),
+    text: t(
+      'It syncs every minute. Mark new mail as read or delete it right from the notification.',
+      'Nido se sincroniza cada minuto. Cuando llega un correo, puedes marcarlo como leído o borrarlo desde la propia notificación.',
+    ),
+  },
+  {
+    title: t('Arranged your way', 'A tu gusto'),
+    text: t(
+      'Dark or light, reading pane on the right, at the bottom or hidden, in English or Spanish.',
+      'Elige el tema claro u oscuro, el español o el inglés, y si quieres el panel de lectura a la derecha, abajo u oculto.',
+    ),
+  },
+];
+const lead = 'grid grid-cols-[minmax(0,8fr)_minmax(0,5fr)] gap-x-[clamp(28px,5vw,80px)] gap-y-7 max-tab:grid-cols-1';
+const band = 'py-[clamp(64px,9vw,130px)] transition-colors duration-300';
+---
+
+<Layout lang={lang} title={`Nido · ${title}`} description={description}>
+  <section class="relative isolate flow-root overflow-clip pt-[clamp(36px,6vw,84px)]">
+    <Facets />
+    <div class="wrap">
+      <div class:list={[lead, 'items-end']}>
+        <h1>{title}</h1>
+        <div>
+          <p class="text-lg">{description}</p>
+          <div class="mt-[22px] mb-3.5 flex flex-wrap gap-2.5">
+            <DownloadButton lang={lang} />
+            <a class="btn btn-quiet" href={`/${lang}/guide/`}>{t('Read the guide', 'Leer la guía')}</a>
+          </div>
+          <p class="text-[15px] leading-normal text-mut">
+            {
+              t(
+                'Nido is in development. It works with Gmail today, and until Google verifies the app, only accounts we have added by hand can sign in.',
+                'Nido está en desarrollo. Hoy funciona con Gmail y, hasta que Google verifique la app, solo pueden entrar las cuentas que hemos añadido a mano.',
+              )
+            }
+          </p>
+        </div>
+      </div>
+      <AppWindow
+        label={t(
+          'Nido’s main window: mailboxes, message list and an open conversation',
+          'Ventana principal de Nido: bandejas, lista de mensajes y una conversación abierta',
+        )}
+      />
+    </div>
+  </section>
+
+  <Tour lang={lang} />
+
+  <section class:list={['mt-[clamp(80px,11vw,160px)] bg-f2', band]}>
+    <div class="wrap">
+      <div class="mb-[clamp(48px,6vw,84px)] grid grid-cols-2 items-center gap-x-[clamp(28px,6vw,96px)] gap-y-10 max-tab:grid-cols-1">
+        <div>
+          <h2>{t('Calm on the surface, Rust underneath', 'Sencillo por fuera, Rust por dentro')}</h2>
+          <p class="mt-5 text-lg text-mut">
+            {
+              t(
+                'Quiet doesn’t mean slow. Nido’s core is written in Rust, and downloaded mail lives on your computer, so opening it doesn’t wait for the network.',
+                'El núcleo de Nido está escrito en Rust. Además, el correo descargado se guarda en tu equipo, así que se abre sin esperar a la red.',
+              )
+            }
+          </p>
+        </div>
+        <div><SearchDemo lang={lang} /></div>
+      </div>
+      <Facts items={speed} />
+    </div>
+  </section>
+
+  <section class:list={['bg-deep', band]}>
+    <div class="wrap">
+      <div class:list={[lead, 'items-start']}>
+        <h2>{t('Your mail makes one trip: from your provider to you', 'Tu correo va directo de tu proveedor a ti')}</h2>
+        <p class="text-lg text-mut">
+          {
+            t(
+              'Nido has no servers. It talks to your provider directly from your computer, so there is nowhere else for your messages to go.',
+              'Nido no tiene servidores. Se conecta a tu proveedor desde tu equipo y tus mensajes no pasan por nadie más.',
+            )
+          }{' '}
+          <a class="underline" href={`/${lang}/privacy/`}>{t('Read the privacy page', 'Lee la página de privacidad')}</a>
+        </p>
+      </div>
+      <Trip lang={lang} />
+      <Facts items={privacy} />
+    </div>
+  </section>
+
+  <section class="wrap py-[clamp(72px,10vw,140px)]">
+    <h2 class="mb-[clamp(28px,4vw,52px)] max-w-[18ch]">{t('Works the way your day does', 'Para el día a día')}</h2>
+    <Facts items={daily} />
+    <ul class="mt-[clamp(56px,8vw,110px)] grid grid-cols-3 overflow-hidden rounded-[18px] *:grid *:min-h-[170px] *:content-end *:gap-1.5 *:p-[clamp(20px,2.6vw,34px)] max-sm:grid-cols-1 max-sm:*:min-h-0">
+      <li class="bg-w1 text-bg">
+        <b class="font-disp text-[clamp(21px,2.3vw,28px)] leading-[1.15] font-[620]">Gmail</b>
+        {t('Available today', 'Disponible hoy')}
+      </li>
+      <li class="bg-f3">
+        <b class="font-disp text-[clamp(21px,2.3vw,28px)] leading-[1.15] font-[620]">Outlook, Microsoft 365</b>
+        {t('Planned next', 'Previsto a continuación')}
+      </li>
+      <li class="bg-f1">
+        <b class="font-disp text-[clamp(21px,2.3vw,28px)] leading-[1.15] font-[620]">{t('Other providers', 'Otros proveedores')}</b>
+        <span class="text-mut">{t('Planned', 'Previsto')}</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="relative isolate overflow-clip pt-[clamp(60px,9vw,130px)] pb-[clamp(110px,16vw,230px)]">
+    <Facets />
+    <div class="wrap grid grid-cols-[minmax(0,7fr)_minmax(0,4fr)] items-center gap-8 max-sm:grid-cols-1">
+      <div>
+        <h2>{t('Give your email a quieter home', 'Tu correo ya tiene nido')}</h2>
+        <p class="mt-4 text-lg text-mut">
+          {t('For Windows 10 and 11, Debian 12 and Ubuntu 22.04 or later.', 'Para Windows 10 y 11, Debian 12 y Ubuntu 22.04 o posterior.')}
+        </p>
+        <div class="mt-[22px] flex flex-wrap gap-2.5">
+          <DownloadButton lang={lang} />
+          <a class="btn btn-quiet hidden windows:inline-flex linux:inline-flex" href={`/${lang}/download/`}>
+            {t('Other versions', 'Otras versiones')}
+          </a>
+        </div>
+      </div>
+      <Bird class="max-w-80 justify-self-end max-sm:order-first max-sm:w-[150px] max-sm:justify-self-start" />
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import '../../scripts/home';
+</script>
