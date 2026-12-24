@@ -2,7 +2,7 @@
   <img src="public/favicon.svg" width="96" height="96" alt="Nido logo">
 </p>
 
-<h1 align="center">Nido · www</h1>
+<h1 align="center">Nido website</h1>
 
 <p align="center">
   The website of <a href="https://github.com/luiiscarlos/nido">Nido</a>, a fast, private desktop email client for Windows and Linux.
@@ -110,6 +110,15 @@ npm run build    # type check, then the static site in dist/
 npm run preview  # serve that build
 ```
 
+Check your changes the way CI does:
+
+```sh
+npm run lint
+npm test                         # unit tests and dependency licences
+npx playwright install           # only the first time: Chromium, Firefox and WebKit
+npm run test:e2e                 # the site in the three browsers
+```
+
 <details>
 <summary><b>How it's built</b></summary>
 
@@ -121,6 +130,7 @@ npm run preview  # serve that build
 | `src/i18n.ts` | The two languages. |
 | `src/site.ts` | Nido's current version and its download links. |
 | `src/styles/global.css` | Colors, fonts and shared styles. |
+| `tests/` | Unit tests and browser tests. |
 | `public/boot.js` | Sets the theme and the system before the page is painted. |
 
 The task queue (`docs/QUEUE.md`) and the project rules (`CLAUDE.md`) are in Spanish.

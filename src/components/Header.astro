@@ -178,6 +178,8 @@ const links = [
     .sheet {
       right: 16px;
       top: 68px;
+      /* Safari counts the tilted sheet as page width, so here it just slides */
+      transform: translateY(-8px);
     }
   }
   @media (width >= 48rem) {
