@@ -1,0 +1,24 @@
+---
+import { useT, type Lang } from '../i18n';
+import { GITHUB } from '../site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const links = [
+  [`/${lang}/guide/`, t('Guide', 'Guía')],
+  [`/${lang}/release-notes/`, t('Release notes', 'Notas de versión')],
+  [`/${lang}/privacy/`, t('Privacy', 'Privacidad')],
+  [GITHUB, 'GitHub'],
+  [`${GITHUB}/blob/main/SECURITY.md`, t('Security', 'Seguridad')],
+];
+---
+
+<footer class="bg-f3 transition-colors duration-300">
+  <div class="wrap flex flex-wrap items-center gap-x-[26px] gap-y-1.5 py-[26px] text-[15px]">
+    <span class="mr-auto">{t('Nido · Built in Rust · MPL-2.0', 'Nido · Hecho en Rust · MPL-2.0')}</span>
+    {links.map(([href, label]) => <a class="inline-flex min-h-11 items-center hover:underline" href={href}>{label}</a>)}
+  </div>
+</footer>

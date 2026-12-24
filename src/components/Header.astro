@@ -1,0 +1,184 @@
+---
+import { useT, type Lang } from '../i18n';
+import BirdPaths from './BirdPaths.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const other = lang === 'en' ? 'es' : 'en';
+const path = Astro.url.pathname;
+const links = [
+  { page: 'download', icon: 'down', title: t('Download', 'Descargar'), text: t('Windows and Linux', 'Windows y Linux') },
+  { page: 'guide', icon: 'book', title: t('Guide', 'Guía'), text: t('Install Nido and add your first account', 'Instala Nido y añade tu cuenta') },
+  { page: 'release-notes', icon: 'note', title: t('Release notes', 'Notas de versión'), text: t('What changed in each version', 'Qué cambia en cada versión') },
+] as const;
+---
+
+<header id="bar" class="sticky top-0 z-20 border-b border-transparent bg-bg transition-colors duration-300 data-scrolled:border-line">
+  <div class="wrap flex h-18 items-center gap-1">
+    <a class="mr-auto flex min-h-11 items-center gap-2.5 font-disp text-[22px] font-[650]" href={`/${lang}/`} aria-label="Nido">
+      <svg class="mark size-9" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="15" fill="#2b2925"></rect>
+        <BirdPaths />
+      </svg>
+      <span class="max-md:hidden">Nido</span>
+    </a>
+    <div class="menu md:relative">
+      <button class="chip px-3.5 max-md:px-3" id="menu-button" aria-expanded="false" aria-controls="menu-sheet">
+        {t('Getting started', 'Primeros pasos')}
+        <Icon name="chevron" />
+      </button>
+      <nav class="sheet" id="menu-sheet" aria-label={t('Getting started', 'Primeros pasos')}>
+        {
+          links.map(({ page, icon, title, text }) => (
+            <a
+              class:list={{ 'phone-only': page === 'download' }}
+              href={`/${lang}/${page}/`}
+              aria-current={path === `/${lang}/${page}/` ? 'page' : undefined}
+            >
+              <Icon name={icon} />
+              <b>{title}</b>
+              <small>{text}</small>
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+    <a
+      class="chip"
+      href={path.replace(`/${lang}/`, `/${other}/`)}
+      lang={other}
+      hreflang={other}
+      aria-label={t('Ver en español', 'View in English')}
+    >
+      {other.toUpperCase()}
+    </a>
+    <button
+      class="chip"
+      id="mode"
+      aria-label={t('Use light theme', 'Usar tema claro')}
+      data-dark={t('Use dark theme', 'Usar tema oscuro')}
+      data-light={t('Use light theme', 'Usar tema claro')}
+    >
+      <Icon name="sun" class="light:hidden" />
+      <Icon name="moon" class="hidden light:block" />
+    </button>
+    <a class="btn ml-2 min-h-11 px-5 text-[15px] max-md:hidden" href={`/${lang}/download/`}>{t('Download', 'Descargar')}</a>
+  </div>
+</header>
+
+<script>
+  import '../scripts/header';
+</script>
+
+<style>
+  /* The app icon keeps its own colours in both themes */
+  .mark {
+    --w1: #eeeae0;
+    --w2: #c9c4b8;
+    --w3: #8f8a7f;
+  }
+  .menu button :global(svg) {
+    width: 16px;
+    height: 16px;
+    transition: rotate 0.24s var(--ease-out);
+  }
+  .menu [aria-expanded='true'] :global(svg) {
+    rotate: 180deg;
+  }
+  /* One sheet of paper that folds down from the button */
+  .sheet {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(340px, 100vw - 32px);
+    padding: 6px;
+    border-radius: 20px;
+    background: var(--pop);
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 24px 48px -20px rgb(from var(--shade) r g b / 0.55);
+    transform-origin: 50% 0;
+    visibility: hidden;
+    opacity: 0;
+    transform: perspective(900px) rotateX(-50deg);
+    transition:
+      transform 0.15s ease-in,
+      opacity 0.15s,
+      visibility 0s 0.15s;
+  }
+  /* Covers the gap under the button, so the pointer never leaves the menu on its way down */
+  .sheet::before {
+    content: '';
+    position: absolute;
+    inset: -9px 0 auto;
+    height: 9px;
+  }
+  [aria-expanded='true'] + .sheet {
+    visibility: visible;
+    opacity: 1;
+    transform: perspective(900px);
+    transition:
+      transform 0.32s var(--ease-out),
+      opacity 0.12s,
+      visibility 0s;
+  }
+  .sheet a {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: center;
+    padding: 12px;
+    border-radius: 14px;
+    transition: background-color 0.15s;
+  }
+  .sheet a:focus-visible {
+    outline-offset: -2px;
+  }
+  .sheet a[aria-current] b::after {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: 8px;
+    border-radius: 50%;
+    background: var(--ink);
+    vertical-align: middle;
+  }
+  .sheet :global(svg) {
+    grid-row: span 2;
+    width: 40px;
+    height: 40px;
+    padding: 10px;
+    border-radius: 11px;
+    background: var(--pop-h);
+  }
+  .sheet b {
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .sheet small {
+    color: var(--mut);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  @media (hover: hover) {
+    .sheet a:hover {
+      background: var(--pop-h);
+    }
+  }
+  @media (width < 48rem) {
+    .sheet {
+      right: 16px;
+      top: 68px;
+    }
+  }
+  @media (width >= 48rem) {
+    .sheet .phone-only {
+      display: none;
+    }
+  }
+</style>

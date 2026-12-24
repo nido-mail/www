@@ -1,0 +1,215 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/bricolage-grotesque';
+
+/* Neutrals come from the app's theme, paper tones from the bird in its logo */
+:root {
+  color-scheme: dark;
+  --bg: #161615;
+  --pane: #1a1a1a;
+  --raise: #202020;
+  --line: #34332f;
+  --ink: #ececec;
+  --mut: #b4b1aa;
+  --btn: #eeeae0;
+  --btn-ink: #1d1c19;
+  --f1: #1f1e1b;
+  --f2: #292723;
+  --f3: #35322c;
+  --f4: #45413a;
+  --deep: #0f0f0e;
+  --pop: #22211e;
+  --pop-h: #33302b;
+  --shade: #000;
+  --w1: #eeeae0;
+  --w2: #c9c4b8;
+  --w3: #8f8a7f;
+  --w4: #777268;
+  --lift: 0 40px 70px -30px #000;
+}
+:root[data-mode='light'] {
+  color-scheme: light;
+  --bg: #fff;
+  --pane: #fff;
+  --raise: #f4f4f4;
+  --line: #dedbd3;
+  --ink: #1a1a1a;
+  --mut: #55524b;
+  --btn: #1d1c19;
+  --btn-ink: #fff;
+  --f1: #f3f1ea;
+  --f2: #e6e2d7;
+  --f3: #d6d1c4;
+  --f4: #c9c4b8;
+  --deep: #eeeae0;
+  --pop: #fff;
+  --pop-h: #f0ede5;
+  --shade: #3a372f;
+  --w1: #1d1c19;
+  --w2: #6d685e;
+  --w3: #a39d90;
+  --w4: #bbb5a8;
+  --lift: 0 40px 60px -34px #3a372f99;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-pane: var(--pane);
+  --color-raise: var(--raise);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-btn: var(--btn);
+  --color-btn-ink: var(--btn-ink);
+  --color-f1: var(--f1);
+  --color-f2: var(--f2);
+  --color-f3: var(--f3);
+  --color-f4: var(--f4);
+  --color-deep: var(--deep);
+  --color-w1: var(--w1);
+  --color-w2: var(--w2);
+  --color-w3: var(--w3);
+  --color-w4: var(--w4);
+  --font-sans: 'Inter Variable', 'Segoe UI', sans-serif;
+  --font-disp: 'Bricolage Grotesque Variable', 'Segoe UI', sans-serif;
+  --shadow-lift: var(--lift);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --breakpoint-tab: 860px;
+}
+
+@custom-variant windows (&:where([data-os='windows'] *));
+@custom-variant linux (&:where([data-os='linux'] *));
+@custom-variant light (&:where([data-mode='light'] *));
+
+@utility wrap {
+  width: min(1240px, 100% - max(10vw, 32px));
+  margin-inline: auto;
+}
+
+@layer base {
+  * {
+    min-width: 0;
+  }
+  html {
+    scrollbar-color: var(--f4) transparent;
+    scroll-padding-top: 88px;
+  }
+  body {
+    overflow-x: clip;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+  }
+  ::selection {
+    background: var(--w2);
+    color: var(--bg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-disp);
+    font-weight: 620;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(38px, 6.2vw, 80px);
+    letter-spacing: -0.025em;
+  }
+  h2 {
+    font-size: clamp(30px, 4vw, 50px);
+    letter-spacing: -0.02em;
+  }
+  h3 {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+  p {
+    max-width: 62ch;
+    text-wrap: pretty;
+  }
+  a {
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+  button {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 99px;
+    background: var(--btn);
+    color: var(--btn-ink);
+    font-weight: 600;
+    transition:
+      transform 0.16s var(--ease-out),
+      background-color 0.2s;
+    &:active {
+      transform: scale(0.97);
+    }
+    @media (hover: hover) {
+      &:hover {
+        background: var(--w2);
+        color: var(--bg);
+      }
+    }
+  }
+  .btn-quiet {
+    background: transparent;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--f4);
+    @media (hover: hover) {
+      &:hover {
+        background: var(--f2);
+        color: var(--ink);
+      }
+    }
+  }
+  /* Small round control: header buttons and "Copy" */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 44px;
+    height: 44px;
+    border-radius: 99px;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.15s;
+    &[aria-expanded='true'] {
+      background: var(--f2);
+    }
+    @media (hover: hover) {
+      &:hover {
+        background: var(--f2);
+      }
+    }
+  }
+}
