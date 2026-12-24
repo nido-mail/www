@@ -1,0 +1,181 @@
+---
+import CodeBlock from '../../components/CodeBlock.astro';
+import { langPaths, useT, type Lang } from '../../i18n';
+import Layout from '../../layouts/Layout.astro';
+import { FILES } from '../../site';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const title = t('Guide', 'Guía');
+const intro = t('From the installer to a quiet inbox.', 'Cómo instalar Nido, añadir tu cuenta y sacarle partido.');
+const toc = {
+  install: t('Install Nido', 'Instalar Nido'),
+  account: t('Add your account', 'Añadir tu cuenta'),
+  tidy: t('Keep the inbox quiet', 'Mantener la bandeja a raya'),
+  spelling: t('Check spelling in your language', 'Corregir en tu idioma'),
+  background: t('Choose what closing does', 'Elegir qué hace el botón de cerrar'),
+  update: t('Update Nido', 'Actualizar Nido'),
+  keys: t('Keyboard shortcuts', 'Atajos de teclado'),
+};
+const shortcuts = [
+  [['Ctrl', 'K'], t('Search all mail', 'Buscar en todo el correo')],
+  [['Ctrl', 'B'], t('Show or hide the sidebar', 'Mostrar u ocultar la barra lateral')],
+  [['Esc'], t('Clear the selection, or close a menu', 'Quitar la selección o cerrar un menú')],
+] as const;
+---
+
+<Layout lang={lang} title={`${title} · Nido`} description={intro}>
+  <div class="wrap pt-[clamp(36px,6vw,84px)] pb-[clamp(72px,9vw,130px)]">
+    <h1>{title}</h1>
+    <p class="mt-4 text-lg text-mut">{intro}</p>
+    <div class="mt-[clamp(36px,5vw,64px)] grid grid-cols-[220px_minmax(0,1fr)] gap-[clamp(32px,7vw,110px)] max-tab:grid-cols-1 max-tab:gap-7">
+      <nav
+        class="sticky top-[100px] grid self-start max-tab:static max-tab:flex max-tab:gap-[22px] max-tab:overflow-x-auto max-tab:border-b max-tab:border-line"
+        id="toc"
+        aria-label={t('On this page', 'En esta página')}
+      >
+        {
+          Object.entries(toc).map(([id, label], i) => (
+            <a
+              class="flex min-h-11 flex-none items-center text-mut transition-colors hover:text-ink aria-[current]:font-semibold aria-[current]:text-ink"
+              href={`#${id}`}
+              aria-current={i === 0 ? 'true' : undefined}
+            >
+              {label}
+            </a>
+          ))
+        }
+      </nav>
+      <div class="prose *:not-first:mt-[clamp(48px,6vw,76px)]" id="guide">
+        <section id="install">
+          <h2>{toc.install}</h2>
+          <h3>Windows</h3>
+          <ol>
+            <li
+              set:html={t(
+                `Download the 64-bit installer from the <a href="/${lang}/download/">download page</a>.`,
+                `Descarga el instalador de 64 bits desde la <a href="/${lang}/download/">página de descarga</a>.`,
+              )}
+            />
+            <li
+              set:html={t(
+                'Open it. If SmartScreen appears, choose <b>More info</b>, then <b>Run anyway</b>.',
+                'Ábrelo. Si aparece SmartScreen, pulsa <b>Más información</b> y después <b>Ejecutar de todas formas</b>.',
+              )}
+            />
+            <li>{t('Follow the installer. It doesn’t ask for administrator rights.', 'Sigue los pasos. No pide permisos de administrador.')}</li>
+          </ol>
+          <h3>Debian, Ubuntu</h3>
+          <p>{t('Open a terminal in the folder where you saved the file:', 'Abre un terminal en la carpeta donde guardaste el archivo:')}</p>
+          <CodeBlock lang={lang} code={`sudo apt install ./${FILES.linux}`} />
+          <p class="mt-4">
+            {
+              t(
+                'Nido keeps your sign-in in GNOME Keyring or KWallet; most desktops already include one. On GNOME, the icon next to the clock needs the AppIndicator extension.',
+                'Nido guarda tu sesión en GNOME Keyring o KWallet; casi todos los escritorios incluyen uno. En GNOME, el icono junto al reloj necesita la extensión AppIndicator.',
+              )
+            }
+          </p>
+        </section>
+        <section id="account">
+          <h2>{toc.account}</h2>
+          <ol>
+            <li set:html={t('Open <b>Settings</b>, then <b>Accounts</b>.', 'Abre <b>Ajustes</b> y entra en <b>Cuentas</b>.')} />
+            <li
+              set:html={t(
+                'Choose <b>Add a Gmail account</b>. Your browser opens.',
+                'Pulsa <b>Añadir cuenta de Gmail</b>. Se abrirá tu navegador.',
+              )}
+            />
+            <li>{t('Sign in with Google and accept the permissions.', 'Inicia sesión en Google y acepta los permisos.')}</li>
+            <li>{t('Go back to Nido. Your mail starts to download.', 'Vuelve a Nido. Tu correo empezará a descargarse.')}</li>
+          </ol>
+          <p class="mt-[18px] max-w-[68ch] rounded-[14px] bg-f2 px-5 py-[18px]">
+            {
+              t(
+                'Google shows a warning because Nido isn’t verified yet, and it rejects accounts we haven’t added by hand.',
+                'Google muestra un aviso porque Nido aún no está verificado, y rechaza las cuentas que no hayamos añadido a mano.',
+              )
+            }
+          </p>
+        </section>
+        <section id="tidy">
+          <h2>{toc.tidy}</h2>
+          <p>
+            {
+              t(
+                'Right-click any message to see everything you can do with it. Two actions change what reaches you:',
+                'Haz clic derecho en cualquier mensaje para ver todo lo que puedes hacer con él. Hay dos opciones que cambian lo que te llega:',
+              )
+            }
+          </p>
+          <ul>
+            <li
+              set:html={t(
+                '<b>Pin to top</b> keeps a conversation above the rest.',
+                '<b>Fijar arriba</b> mantiene una conversación por encima de las demás.',
+              )}
+            />
+            <li
+              set:html={t(
+                '<b>Mute</b> archives it, along with every new reply. You’ll find it in the <b>Muted</b> mailbox.',
+                '<b>Silenciar</b> la archiva, junto con cada respuesta nueva. La encontrarás en <b>Hilos silenciados</b>.',
+              )}
+            />
+          </ul>
+        </section>
+        <section id="spelling">
+          <h2>{toc.spelling}</h2>
+          <p
+            set:html={t(
+              'In Settings, choose the <b>language of your messages</b>. It is separate from the app’s language. English and Spanish are included; any other is downloaded when you pick it.',
+              'En Ajustes, elige el <b>idioma de los mensajes</b>. Es independiente del idioma de la app. Español e inglés vienen incluidos; cualquier otro se descarga al elegirlo.',
+            )}
+          />
+        </section>
+        <section id="background">
+          <h2>{toc.background}</h2>
+          <p
+            set:html={t(
+              'Closing the window keeps Nido running next to the clock, so new mail still reaches you. In <b>Settings</b>, under <b>Appearance</b>, you can make it minimize or quit instead.',
+              'Al cerrar la ventana, Nido sigue activo junto al reloj para avisarte del correo nuevo. En <b>Ajustes</b>, dentro de <b>Apariencia</b>, puedes hacer que se minimice o se cierre del todo.',
+            )}
+          />
+        </section>
+        <section id="update">
+          <h2>{toc.update}</h2>
+          <p
+            set:html={t(
+              `Nido never checks for updates by itself. Look at the <a href="/${lang}/release-notes/">release notes</a> and run the new installer when you want it.`,
+              `Nido nunca busca actualizaciones por su cuenta. Consulta las <a href="/${lang}/release-notes/">notas de versión</a> y ejecuta el instalador nuevo cuando quieras.`,
+            )}
+          />
+        </section>
+        <section id="keys">
+          <h2>{toc.keys}</h2>
+          <table class="w-full max-w-[620px]">
+            <tbody>
+              {
+                shortcuts.map(([keys, action]) => (
+                  <tr class="border-b border-line">
+                    <th class="w-[130px] py-[13px] text-left font-normal whitespace-nowrap" scope="row">
+                      {keys.map((key) => (
+                        <kbd class="mr-1 rounded-[7px] bg-f2 px-[9px] py-1 font-sans text-sm font-medium">{key}</kbd>
+                      ))}
+                    </th>
+                    <td class="py-[13px]">{action}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import '../../scripts/toc';
+</script>

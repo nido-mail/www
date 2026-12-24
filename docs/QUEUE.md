@@ -1,7 +1,6 @@
 # Cola de tareas
 
-- [~] Página de descarga
-- [ ] Guía y notas de versión
+- [~] Guía y notas de versión
 - [ ] Página de privacidad
 - [ ] Preparar el alojamiento en Cloudflare: redirección de `/`, cabeceras de seguridad y página 404
 
@@ -11,3 +10,4 @@
 - [x] Decidir alcance, idiomas, dominio, tono visual, stack y hosting
 - [x] Base de la web: Astro, Tailwind, colores, cabecera y pie
 - [x] Portada
+- [x] Página de descarga
