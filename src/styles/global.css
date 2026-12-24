@@ -212,4 +212,48 @@
       }
     }
   }
+  /* Running text of the guide, the release notes and the privacy page */
+  .prose {
+    & h2 {
+      margin-bottom: 16px;
+      font-size: clamp(26px, 2.8vw, 36px);
+    }
+    & h3 {
+      margin-block: 28px 8px;
+      &:first-child {
+        margin-top: 4px;
+      }
+    }
+    & p + p,
+    & ul + p {
+      margin-top: 14px;
+    }
+    & :is(ol, ul) {
+      max-width: 66ch;
+      padding-left: 1.25em;
+    }
+    & ol {
+      list-style: decimal;
+    }
+    & ul,
+    &:is(ul) {
+      list-style: disc;
+    }
+    &:is(ul) {
+      padding-left: 1.25em;
+    }
+    & li {
+      margin-block: 8px;
+      padding-left: 4px;
+      &::marker {
+        color: var(--w3);
+      }
+    }
+    & b {
+      font-weight: 700;
+    }
+    & a {
+      text-decoration: underline;
+    }
+  }
 }
