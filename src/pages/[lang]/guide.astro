@@ -25,7 +25,14 @@ const shortcuts = [
 ] as const;
 ---
 
-<Layout lang={lang} title={`${title} · Nido`} description={intro}>
+<Layout
+  lang={lang}
+  title={t('Nido guide: install, accounts and shortcuts', 'Guía de Nido: instalación, cuentas y atajos')}
+  description={t(
+    'How to install Nido, add your email account, keep the inbox quiet, update the app and use its keyboard shortcuts.',
+    'Cómo instalar Nido, añadir tu cuenta de correo, mantener la bandeja a raya, actualizar la app y usar los atajos de teclado.',
+  )}
+>
   <div class="wrap pt-[clamp(36px,6vw,84px)] pb-[clamp(72px,9vw,130px)]">
     <h1>{title}</h1>
     <p class="mt-4 text-lg text-mut">{intro}</p>

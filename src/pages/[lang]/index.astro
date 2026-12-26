@@ -116,7 +116,11 @@ const lead = 'grid grid-cols-[minmax(0,8fr)_minmax(0,5fr)] gap-x-[clamp(28px,5vw
 const band = 'py-[clamp(64px,9vw,130px)] transition-colors duration-300';
 ---
 
-<Layout lang={lang} title={`Nido · ${title}`} description={description}>
+<Layout
+  lang={lang}
+  title={t('Nido · Private desktop email client for Windows and Linux', 'Nido · Cliente de correo privado para Windows y Linux')}
+  description={description}
+>
   <section class="relative isolate flow-root overflow-clip pt-[clamp(36px,6vw,84px)]">
     <Facets />
     <div class="wrap">

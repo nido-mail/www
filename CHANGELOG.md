@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### New
+- `sitemap.xml` and `robots.txt`.
+- Search engines know the address of each page and its version in the other language.
+- Shared links show a preview with Nido's window.
+
+### Changed
+- Clearer titles and descriptions in search results.
+
 ## 1.0.0
 
 First public version of the Nido website, in English and Spanish.

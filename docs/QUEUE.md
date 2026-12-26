@@ -1,6 +1,7 @@
 # Cola de tareas
 
 - [~] Publicar la versión 1.0.0 en Cloudflare: integrar `develop` en `main`, crear el tag, conectar el repo y poner el enlace en el README
+- [~] Mejorar el SEO: `sitemap.xml`, `robots.txt`, canonical, `hreflang`, vista previa al compartir y títulos
 
 ## Hechas
 
