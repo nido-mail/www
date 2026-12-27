@@ -5,7 +5,7 @@
 <h1 align="center">Nido website</h1>
 
 <p align="center">
-  The website of <a href="https://github.com/luiiscarlos/nido">Nido</a>, a fast, private desktop email client for Windows and Linux.
+  <a href="https://nido-mail.app">nido-mail.app</a>, the website of <a href="https://github.com/luiiscarlos/nido">Nido</a>, a fast, private desktop email client for Windows and Linux.
 </p>
 
 <p align="center">

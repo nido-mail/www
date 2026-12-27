@@ -38,6 +38,43 @@ test('no internal link or anchor is broken', async ({ page, request }) => {
   }
 });
 
+test('search engines get every page in both languages, and never the 404', async ({ page, request }) => {
+  const robots = await (await request.get('/robots.txt')).text();
+  const sitemap = robots.match(/^Sitemap: (.+)$/m)![1];
+  const { origin, pathname } = new URL(sitemap);
+  const response = await request.get(pathname);
+  expect(response.headers()['content-type']).toContain('xml');
+  const listed = [...(await response.text()).matchAll(/<loc>(.+?)<\/loc>/g)].map((m) => m[1]);
+  expect(listed.sort()).toEqual(routes.map(({ path }) => origin + path).sort());
+
+  for (const { lang, path } of routes) {
+    await page.goto(path);
+    const alternate = (code: string) => page.locator(`head link[hreflang="${code}"]`);
+    const other = (code: string) => origin + path.replace(`/${lang}/`, `/${code}/`);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', origin + path);
+    await expect(alternate('en')).toHaveAttribute('href', other('en'));
+    await expect(alternate('es')).toHaveAttribute('href', other('es'));
+    await expect(alternate('x-default')).toHaveAttribute('href', other('en'));
+  }
+  const preview = await page.locator('meta[property="og:image"]').getAttribute('content');
+  expect((await request.get(new URL(preview!).pathname)).headers()['content-type']).toBe('image/jpeg');
+
+  await page.goto('/en/nope/');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+});
+
+test('the privacy policy keeps what Google checks', async ({ page }) => {
+  for (const lang of ['en', 'es']) {
+    await page.goto(`/${lang}/`);
+    await expect(page.locator(`main a[href="/${lang}/privacy/"]`)).toBeVisible();
+    await page.goto(`/${lang}/privacy/`);
+    for (const scope of ['gmail.modify', 'contacts.readonly']) await expect(page.locator('main')).toContainText(scope);
+    await expect(page.locator('main a[href$="#additional_requirements_for_specific_api_scopes"]')).toBeVisible();
+    await expect(page.locator('main a[href="mailto:hello@nido-mail.app"]').last()).toBeVisible();
+  }
+});
+
 test('the root goes to English', async ({ request }) => {
   const response = await request.get('/', { maxRedirects: 0 });
   expect(response.status()).toBe(302);

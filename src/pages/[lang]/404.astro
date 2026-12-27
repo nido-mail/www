@@ -10,7 +10,7 @@ const title = t('Page not found', 'Página no encontrada');
 const intro = t('This page doesn’t exist or has moved.', 'Esta página no existe o ha cambiado de sitio.');
 ---
 
-<Layout lang={lang} title={`${title} · Nido`} description={intro}>
+<Layout lang={lang} title={`${title} · Nido`} description={intro} noindex>
   <div class="wrap pt-[clamp(36px,6vw,84px)] pb-[clamp(72px,9vw,130px)]">
     <Bird class="mb-10 max-w-32" />
     <h1>{title}</h1>

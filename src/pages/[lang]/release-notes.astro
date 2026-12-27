@@ -18,6 +18,37 @@ const dec23 = t('December 23, 2026', '23 de diciembre de 2026');
 
 const releases: { version: string; date: string; groups: [string, string[]][] }[] = [
   {
+    version: '0.2.3',
+    date: t('December 26, 2026', '26 de diciembre de 2026'),
+    groups: [
+      [
+        added,
+        [
+          t(
+            'IMAP accounts, for almost any provider, with your password or an app password.',
+            'Cuentas IMAP, para casi cualquier proveedor, con tu contraseña o una contraseña de aplicación.',
+          ),
+          t('A few seconds to undo after you press Send.', 'Unos segundos para deshacer después de pulsar Enviar.'),
+          t('Signatures, with templates and a picture.', 'Firmas, con plantillas e imagen.'),
+          t(
+            'Search conditions, such as from:ana since:2026-03.',
+            'Condiciones en la búsqueda, como from:ana since:2026-03.',
+          ),
+          t(
+            'Contact photos: your Google contacts’ photos and the logos of well-known brands. Off by default.',
+            'Fotos de contacto: las de tus contactos de Google y los logotipos de marcas conocidas. Desactivado de serie.',
+          ),
+          t('Printing, with a preview on Windows.', 'Impresión, con vista previa en Windows.'),
+          t('Opens .eml files and mailto: links.', 'Abre archivos .eml y enlaces mailto:.'),
+        ],
+      ],
+      [
+        changed,
+        [t('Replies are written under the conversation, which stays in sight.', 'Las respuestas se escriben debajo de la conversación, que sigue a la vista.')],
+      ],
+    ],
+  },
+  {
     version: '0.2.2',
     date: dec23,
     groups: [
