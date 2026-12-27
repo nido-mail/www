@@ -30,12 +30,12 @@ const sections: [title: string, html: string][] = [
     t(
       `<p>If you add a Gmail account, you sign in on Google’s own page, in your browser, so Nido never sees your password. Google then asks you to approve these permissions:</p>
       <ul>
-        <li><b>Read, compose and send email</b> (<code>gmail.modify</code>). Nido needs it to work as an email app. It accesses your email address, messages, attachments, drafts and labels to download, show and search your mail, to write and send messages, and to archive, label, star, mark as read or move to the trash the ones you choose. Nido can’t permanently delete your mail from Gmail.</li>
+        <li><b>Read, compose and send email</b> (<code>gmail.modify</code>). Nido needs it to work as an email app. It accesses your email address, messages, attachments, drafts and labels to download, show and search your mail, to write and send messages, and to archive, label, star, mark as read or move to the trash the ones you choose. Except for the drafts you send or discard, Nido can’t permanently delete anything from Gmail.</li>
         <li><b>See your contacts</b> (<code>contacts.readonly</code>). This one is optional: you can refuse it and everything else works. Nido uses it only if you turn on <b>Contact photos</b>, which is off by default, to show your contacts’ photos next to their messages. It asks Google only for their email addresses and photos, and can’t change your contacts.</li>
       </ul>`,
       `<p>Si añades una cuenta de Gmail, inicias sesión en la página de Google, en tu navegador, así que Nido nunca ve tu contraseña. Después, Google te pide que apruebes estos permisos:</p>
       <ul>
-        <li><b>Leer, redactar y enviar correo</b> (<code>gmail.modify</code>). Nido lo necesita para funcionar como app de correo. Accede a tu dirección, mensajes, adjuntos, borradores y etiquetas para descargar, mostrar y buscar tu correo, para escribir y enviar mensajes, y para archivar, etiquetar, destacar, marcar como leídos o mover a la papelera los que elijas. Nido no puede borrar definitivamente tu correo de Gmail.</li>
+        <li><b>Leer, redactar y enviar correo</b> (<code>gmail.modify</code>). Nido lo necesita para funcionar como app de correo. Accede a tu dirección, mensajes, adjuntos, borradores y etiquetas para descargar, mostrar y buscar tu correo, para escribir y enviar mensajes, y para archivar, etiquetar, destacar, marcar como leídos o mover a la papelera los que elijas. Salvo los borradores que envías o descartas, Nido no puede borrar nada de Gmail definitivamente.</li>
         <li><b>Ver tus contactos</b> (<code>contacts.readonly</code>). Es opcional: puedes rechazarlo y todo lo demás funciona. Nido solo lo usa si activas <b>Fotos de contacto</b>, que viene desactivado, para mostrar la foto de tus contactos junto a sus mensajes. Solo pide a Google sus direcciones de correo y sus fotos, y no puede modificar tus contactos.</li>
       </ul>`,
     ),
@@ -54,16 +54,16 @@ const sections: [title: string, html: string][] = [
     t(
       `<p>Everything below is kept on your computer, not with us:</p>
       <ul>
-        <li><b>Your mail,</b> in a database encrypted with SQLCipher: messages, labels, the names and sizes of attachments, messages waiting to be sent, signatures and, if you turned them on, your contacts’ photos with their email addresses.</li>
-        <li><b>Your access to each account and the database key,</b> in Windows Credential Manager or the Linux keyring. That means Google’s access token, or the password of an IMAP account.</li>
+        <li><b>Your mail,</b> in a database encrypted with SQLCipher: messages, labels, the names and sizes of attachments, messages waiting to be sent, signatures your accounts’ settings, the words you add to the spell checker and, if you turned them on, your contacts’ photos with their email addresses.</li>
+        <li><b>Your access to each account and the database key,</b> in Windows Credential Manager or the Linux keyring. That means the token that keeps you signed in to Google, or the password of an IMAP account.</li>
         <li><b>Window settings,</b> such as the theme or the language, in the app’s own files, without encryption. They contain no messages.</li>
         <li><b>What you save yourself,</b> such as attachments, messages or PDFs, in your Downloads folder, without encryption.</li>
       </ul>
       <p>Nido talks to Google and to your email provider over encrypted connections (TLS). New-mail notifications are handed to your operating system, which may keep them in its notification center. You can hide their details or turn them off.</p>`,
       `<p>Todo lo siguiente se guarda en tu equipo, no con nosotros:</p>
       <ul>
-        <li><b>Tu correo,</b> en una base de datos cifrada con SQLCipher: mensajes, etiquetas, nombre y tamaño de los adjuntos, mensajes pendientes de enviar, firmas y, si las activaste, las fotos de tus contactos con su dirección.</li>
-        <li><b>El acceso a cada cuenta y la clave de la base de datos,</b> en el Administrador de credenciales de Windows o el llavero de Linux. Es decir, el token de acceso de Google o la contraseña de una cuenta IMAP.</li>
+        <li><b>Tu correo,</b> en una base de datos cifrada con SQLCipher: mensajes, etiquetas, nombre y tamaño de los adjuntos, mensajes pendientes de enviar, firmas, los datos de tus cuentas, las palabras que añades al corrector y, si las activaste, las fotos de tus contactos con su dirección.</li>
+        <li><b>El acceso a cada cuenta y la clave de la base de datos,</b> en el Administrador de credenciales de Windows o el llavero de Linux. Es decir, el token que mantiene tu sesión de Google o la contraseña de una cuenta IMAP.</li>
         <li><b>Los ajustes de la ventana,</b> como el tema o el idioma, en archivos de la propia app, sin cifrar. No contienen mensajes.</li>
         <li><b>Lo que guardas tú,</b> como adjuntos, mensajes o PDF, en tu carpeta de Descargas, sin cifrar.</li>
       </ul>
@@ -121,7 +121,7 @@ const sections: [title: string, html: string][] = [
     t(
       `<p>Nido keeps your data on your computer until you delete it. It has no expiry date.</p>
       <ul>
-        <li><b>Delete an account from Nido:</b> open <b>Settings</b>, then <b>Accounts</b>, and choose <b>Sign out</b>. Nido deletes from your computer its access to the account, the downloaded mail, its signatures and its contacts’ photos. Nothing changes in your account with the provider.</li>
+        <li><b>Delete an account from Nido:</b> open <b>Settings</b>, then <b>Accounts</b>, pick the account and choose <b>Sign out</b>. Nido deletes from your computer its access to the account, the downloaded mail, its signatures and its contacts’ photos. Nothing changes in your account with the provider.</li>
         <li><b>Delete only the contacts’ photos:</b> turn off <b>Contact photos</b>.</li>
         <li><b>Withdraw Google’s permission:</b> signing out deletes the access kept on your computer, but Nido stays on your Google account’s list. Remove it in <a href="${connections}">your Google account’s connections</a>, at any time.</li>
         <li><b>Before uninstalling:</b> sign out of every account first, because uninstalling may leave Nido’s data on your computer. Then you can delete the <code>app.nido.desktop</code> folder, in <code>%APPDATA%</code> and <code>%LOCALAPPDATA%</code> on Windows and in <code>~/.local/share</code> on Linux.</li>
@@ -129,7 +129,7 @@ const sections: [title: string, html: string][] = [
       <p>Files you saved in Downloads stay there until you delete them. We hold no copy of your data, so there is nothing for us to delete. If you need help, write to ${mail}.</p>`,
       `<p>Nido conserva tus datos en tu equipo hasta que los borres. No caducan.</p>
       <ul>
-        <li><b>Borrar una cuenta de Nido:</b> abre <b>Ajustes</b>, entra en <b>Cuentas</b> y pulsa <b>Cerrar sesión</b>. Nido borra de tu equipo su acceso a la cuenta, el correo descargado, sus firmas y las fotos de sus contactos. En tu cuenta del proveedor no cambia nada.</li>
+        <li><b>Borrar una cuenta de Nido:</b> abre <b>Ajustes</b>, entra en <b>Cuentas</b>, elige la cuenta y pulsa <b>Cerrar sesión</b>. Nido borra de tu equipo su acceso a la cuenta, el correo descargado, sus firmas y las fotos de sus contactos. En tu cuenta del proveedor no cambia nada.</li>
         <li><b>Borrar solo las fotos de contactos:</b> desactiva <b>Fotos de contacto</b>.</li>
         <li><b>Retirar el permiso de Google:</b> cerrar sesión borra el acceso guardado en tu equipo, pero Nido sigue en la lista de tu cuenta de Google. Quítalo cuando quieras en <a href="${connections}">las conexiones de tu cuenta de Google</a>.</li>
         <li><b>Antes de desinstalar:</b> cierra primero la sesión de todas las cuentas, porque al desinstalar pueden quedar datos de Nido en tu equipo. Después puedes borrar la carpeta <code>app.nido.desktop</code>, en <code>%APPDATA%</code> y <code>%LOCALAPPDATA%</code> si usas Windows, y en <code>~/.local/share</code> si usas Linux.</li>
