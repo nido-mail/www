@@ -91,11 +91,11 @@ const shortcuts = [
             <li set:html={t('Open <b>Settings</b>, then <b>Accounts</b>.', 'Abre <b>Ajustes</b> y entra en <b>Cuentas</b>.')} />
             <li
               set:html={t(
-                'Choose <b>Add a Gmail account</b>. Your browser opens.',
-                'Pulsa <b>Añadir cuenta de Gmail</b>. Se abrirá tu navegador.',
+                'Choose <b>Add account</b>, then <b>Gmail</b>. Your browser opens.',
+                'Pulsa <b>Añadir cuenta</b> y elige <b>Gmail</b>. Se abrirá tu navegador.',
               )}
             />
-            <li>{t('Sign in with Google and accept the permissions.', 'Inicia sesión en Google y acepta los permisos.')}</li>
+            <li>{t('Sign in with Google and accept the permissions. The one for your contacts is optional.', 'Inicia sesión en Google y acepta los permisos. El de tus contactos es opcional.')}</li>
             <li>{t('Go back to Nido. Your mail starts to download.', 'Vuelve a Nido. Tu correo empezará a descargarse.')}</li>
           </ol>
           <p class="mt-[18px] max-w-[68ch] rounded-[14px] bg-f2 px-5 py-[18px]">
@@ -106,6 +106,13 @@ const shortcuts = [
               )
             }
           </p>
+          <p
+            class="mt-[18px]"
+            set:html={t(
+              'For any other provider, choose <b>IMAP</b> and use your password or an app password. The servers for iCloud, Fastmail and Yahoo are filled in for you. Outlook and Microsoft 365 don’t work yet.',
+              'Para cualquier otro proveedor, elige <b>IMAP</b> y usa tu contraseña o una contraseña de aplicación. Los servidores de iCloud, Fastmail y Yahoo se rellenan solos. Outlook y Microsoft 365 aún no funcionan.',
+            )}
+          />
         </section>
         <section id="tidy">
           <h2>{toc.tidy}</h2>

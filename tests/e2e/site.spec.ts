@@ -64,6 +64,17 @@ test('search engines get every page in both languages, and never the 404', async
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
 });
 
+test('the privacy policy keeps what Google checks', async ({ page }) => {
+  for (const lang of ['en', 'es']) {
+    await page.goto(`/${lang}/`);
+    await expect(page.locator(`main a[href="/${lang}/privacy/"]`)).toBeVisible();
+    await page.goto(`/${lang}/privacy/`);
+    for (const scope of ['gmail.modify', 'contacts.readonly']) await expect(page.locator('main')).toContainText(scope);
+    await expect(page.locator('main a[href$="#additional_requirements_for_specific_api_scopes"]')).toBeVisible();
+    await expect(page.locator('main a[href="mailto:hello@nido-mail.app"]').last()).toBeVisible();
+  }
+});
+
 test('the root goes to English', async ({ request }) => {
   const response = await request.get('/', { maxRedirects: 0 });
   expect(response.status()).toBe(302);

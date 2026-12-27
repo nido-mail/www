@@ -1,6 +1,6 @@
 ---
 import { useT, type Lang } from '../i18n';
-import { GITHUB } from '../site';
+import { EMAIL, GITHUB } from '../site';
 
 interface Props {
   lang: Lang;
@@ -11,7 +11,8 @@ const links = [
   [`/${lang}/download/`, t('Download', 'Descargar')],
   [`/${lang}/guide/`, t('Guide', 'Guía')],
   [`/${lang}/release-notes/`, t('Release notes', 'Notas de versión')],
-  [`/${lang}/privacy/`, t('Privacy', 'Privacidad')],
+  [`/${lang}/privacy/`, t('Privacy policy', 'Política de privacidad')],
+  [`mailto:${EMAIL}`, t('Contact', 'Contacto')],
   [GITHUB, 'GitHub'],
   [`${GITHUB}/blob/main/SECURITY.md`, t('Security', 'Seguridad')],
 ];

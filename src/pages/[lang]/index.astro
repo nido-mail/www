@@ -135,8 +135,8 @@ const band = 'py-[clamp(64px,9vw,130px)] transition-colors duration-300';
           <p class="text-[15px] leading-normal text-mut">
             {
               t(
-                'Nido is in development. It works with Gmail today, and until Google verifies the app, only accounts we have added by hand can sign in.',
-                'Nido está en desarrollo. Hoy funciona con Gmail y, hasta que Google verifique la app, solo pueden entrar las cuentas que hemos añadido a mano.',
+                'Nido is in development. It works with Gmail and, through IMAP, with almost any other provider. Until Google verifies the app, only the Gmail accounts we have added by hand can sign in.',
+                'Nido está en desarrollo. Funciona con Gmail y, mediante IMAP, con casi cualquier otro proveedor. Hasta que Google verifique la app, solo pueden entrar las cuentas de Gmail que hemos añadido a mano.',
               )
             }
           </p>
@@ -177,15 +177,25 @@ const band = 'py-[clamp(64px,9vw,130px)] transition-colors duration-300';
     <div class="wrap">
       <div class:list={[lead, 'items-start']}>
         <h2>{t('Your mail makes one trip: from your provider to you', 'Tu correo va directo de tu proveedor a ti')}</h2>
-        <p class="text-lg text-mut">
-          {
-            t(
-              'Nido has no servers. It talks to your provider directly from your computer, so there is nowhere else for your messages to go.',
-              'Nido no tiene servidores. Se conecta a tu proveedor desde tu equipo y tus mensajes no pasan por nadie más.',
-            )
-          }{' '}
-          <a class="underline" href={`/${lang}/privacy/`}>{t('Read the privacy page', 'Lee la página de privacidad')}</a>
-        </p>
+        <div class="grid gap-4 text-lg text-mut">
+          <p>
+            {
+              t(
+                'Nido has no servers. It talks to your provider directly from your computer, so there is nowhere else for your messages to go.',
+                'Nido no tiene servidores. Se conecta a tu proveedor desde tu equipo y tus mensajes no pasan por nadie más.',
+              )
+            }
+          </p>
+          <p>
+            {
+              t(
+                'With Gmail, Nido asks Google for permission to read, organize and send your mail, because that is what an email app does. Seeing your contacts is optional and only used to show their photos.',
+                'Con Gmail, Nido pide permiso a Google para leer, organizar y enviar tu correo, que es lo que hace una app de correo. Ver tus contactos es opcional y solo sirve para mostrar sus fotos.',
+              )
+            }{' '}
+            <a class="underline" href={`/${lang}/privacy/`}>{t('Read the privacy policy', 'Lee la política de privacidad')}</a>
+          </p>
+        </div>
       </div>
       <Trip lang={lang} />
       <Facts items={privacy} />
@@ -201,12 +211,12 @@ const band = 'py-[clamp(64px,9vw,130px)] transition-colors duration-300';
         {t('Available today', 'Disponible hoy')}
       </li>
       <li class="bg-f3">
-        <b class="font-disp text-[clamp(21px,2.3vw,28px)] leading-[1.15] font-[620]">Outlook, Microsoft 365</b>
-        {t('Planned next', 'Previsto a continuación')}
+        <b class="font-disp text-[clamp(21px,2.3vw,28px)] leading-[1.15] font-[620]">{t('Other providers', 'Otros proveedores')}</b>
+        {t('Available today with IMAP: iCloud, Fastmail, Yahoo and more', 'Disponibles hoy con IMAP: iCloud, Fastmail, Yahoo y más')}
       </li>
       <li class="bg-f1">
-        <b class="font-disp text-[clamp(21px,2.3vw,28px)] leading-[1.15] font-[620]">{t('Other providers', 'Otros proveedores')}</b>
-        <span class="text-mut">{t('Planned', 'Previsto')}</span>
+        <b class="font-disp text-[clamp(21px,2.3vw,28px)] leading-[1.15] font-[620]">Outlook, Microsoft 365</b>
+        <span class="text-mut">{t('Planned next', 'Previsto a continuación')}</span>
       </li>
     </ul>
   </section>
