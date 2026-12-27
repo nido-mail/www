@@ -1,7 +1,5 @@
 # Cola de tareas
 
-- [~] Publicar la versión 1.0.0 en Cloudflare: integrar `develop` en `main`, crear el tag, conectar el repo y poner el enlace en el README
-
 ## Hechas
 
 - [x] Preparar el repo: `README.md`, `.gitignore`, `CLAUDE.md`, `docs/` y las ramas `main` y `develop`
@@ -14,3 +12,6 @@
 - [x] CI con lint, tipos, pruebas unitarias y pruebas en Chromium, Firefox y WebKit
 - [x] Licencia MPL-2.0 y README con el estilo del de la app
 - [x] Preparar el alojamiento en Cloudflare: redirección de `/`, cabeceras de seguridad y página 404
+- [x] Publicar la versión 1.0.0 en Cloudflare, en `nido-mail.app`
+- [x] Mejorar el SEO: `sitemap.xml`, `robots.txt`, canonical, `hreflang`, vista previa al compartir y títulos
+- [x] Política de privacidad para la verificación de Google, dominio `nido-mail.app`, contacto y Nido 0.2.3

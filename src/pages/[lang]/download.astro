@@ -17,19 +17,19 @@ const installers = [
     name: t('Windows, 64-bit', 'Windows, 64 bits'),
     text: t('Windows 10 or 11. Almost every PC.', 'Windows 10 u 11. Casi cualquier PC.'),
     file: FILES.windows,
-    size: t('7.3 MB', '7,3 MB'),
+    size: t('8.1 MB', '8,1 MB'),
   },
   {
     name: t('Windows, 32-bit', 'Windows, 32 bits'),
     text: t('Only for older 32-bit systems.', 'Solo para sistemas antiguos de 32 bits.'),
     file: FILES.windows32,
-    size: t('6.6 MB', '6,6 MB'),
+    size: t('7.3 MB', '7,3 MB'),
   },
   {
     name: 'Debian, Ubuntu',
     text: t('Debian 12, Ubuntu 22.04 or later, 64-bit.', 'Debian 12, Ubuntu 22.04 o posterior, 64 bits.'),
     file: FILES.linux,
-    size: t('13.4 MB', '13,4 MB'),
+    size: t('14.6 MB', '14,6 MB'),
   },
 ];
 const sectionTitle = 'mb-[26px] text-[clamp(28px,3.2vw,40px)]';
@@ -39,8 +39,11 @@ const two = 'grid grid-cols-2 gap-x-[clamp(28px,6vw,96px)] gap-y-9 max-md:grid-c
 
 <Layout
   lang={lang}
-  title={`${title} · Nido`}
-  description={t('Nido installers for Windows, Debian and Ubuntu.', 'Instaladores de Nido para Windows, Debian y Ubuntu.')}
+  title={t('Download Nido for Windows and Linux', 'Descargar Nido para Windows y Linux')}
+  description={t(
+    'Nido installers for Windows, Debian and Ubuntu, the warnings you will see and how to check your download.',
+    'Instaladores de Nido para Windows, Debian y Ubuntu, los avisos que verás y cómo comprobar la descarga.',
+  )}
 >
   <section class="relative isolate overflow-clip pt-[clamp(36px,6vw,84px)] pb-[clamp(60px,8vw,110px)]">
     <Facets />
@@ -50,8 +53,8 @@ const two = 'grid grid-cols-2 gap-x-[clamp(28px,6vw,96px)] gap-y-9 max-md:grid-c
         <p class="mt-[18px] text-lg">
           {
             t(
-              `Version ${VERSION}, published on December 23, 2026.`,
-              `Versión ${VERSION}, publicada el 23 de diciembre de 2026.`,
+              `Version ${VERSION}, published on December 26, 2026.`,
+              `Versión ${VERSION}, publicada el 26 de diciembre de 2026.`,
             )
           }{' '}
           <span class="windows:hidden linux:hidden">

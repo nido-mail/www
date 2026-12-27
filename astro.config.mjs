@@ -14,6 +14,8 @@ const notFoundPages = {
 };
 
 export default defineConfig({
+  // Public address: canonical links, the sitemap and link previews are built from it
+  site: 'https://nido-mail.app',
   trailingSlash: 'always',
   // For the dev server; once published, public/_redirects does it
   redirects: { '/': '/en/' },
